@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Expense Tracker</title>
+
+    {% load static %}
+
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <aside class="sidebar">
+            <h2>My Wallet ♡</h2>
+
+            <p>Dashboard</p>
+            <p>Transactions</p>
+            <p>Budget</p>
+            <p>Savings</p>
+
+        </aside>
+                <main class="main-content">
+
+            <h1>Hello, Welcome Back! ♡</h1>
+
+            <p>Let's manage your money smartly today.</p>
+            <div class="cards">
+
+    <div class="card income">
+        <h3>Total Income</h3>
+        <h2>₹5,000</h2>
+    </div>
+
+    <div class="card expense">
+        <h3>Total Expenses</h3>
+        <h2>₹2,000</h2>
+    </div>
+
+    <div class="card savings">
+        <h3>Total Savings</h3>
+        <h2>₹3,000</h2>
+    </div>
+
+</div>
+<div class="transactions">
+
+    <h2>Recent Transactions</h2>
+
+    <div class="transaction">
+        <p>Food & Groceries</p>
+        <p>- ₹500</p>
+    </div>
+
+    <div class="transaction">
+        <p>Travel</p>
+        <p>- ₹200</p>
+    </div>
+
+    <div class="transaction">
+        <p>Monthly Income</p>
+        <p>+ ₹5,000</p>
+    </div>
+
+</div>
+
+        </main>
+
+    </div>
+
+</body>
+</html>
