@@ -1,0 +1,75 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Transactions | My Wallet</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <aside class="sidebar">
+            <h2>My Wallet ♡</h2>
+
+            <nav>
+                <p>Dashboard</p>
+                <p>Transactions</p>
+                <p>Budget</p>
+                <p>Savings</p>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+
+            <h1>My Transactions ♡</h1>
+            <p>Manage your income and expenses here.</p>
+
+            <h2>Add New Transaction</h2>
+
+            <div class="transactions">
+                <form method="POST">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button type="submit">Add Transaction</button>
+                </form>
+            </div>
+
+            <div class="transactions">
+                <h2>All Transactions</h2>
+
+                {% for expense in expenses %}
+
+                    <div class="transaction">
+                        <p>{{ expense.title }}</p>
+                        <p>₹{{ expense.amount }}</p>
+                        <p>{{ expense.category }}</p>
+                        <p>{{ expense.transaction_type }}</p>
+
+                        <a href="{% url 'edit_transaction' expense.id %}">
+                            Edit
+                        </a>
+
+                        <form method="POST" action="{% url 'delete_transaction' expense.id %}">
+                            {% csrf_token %}
+                            <button type="submit">Delete</button>
+                        </form>
+                    </div>
+
+                {% empty %}
+
+                    <p>No transactions added yet.</p>
+
+                {% endfor %}
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

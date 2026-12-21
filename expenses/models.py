@@ -7,6 +7,8 @@ class Expense(models.Model):
 
     category = models.CharField(max_length=50)
 
+    transaction_type = models.CharField(max_length=10, default='Expense')
+
     date = models.DateField(auto_now_add=True)
 
     def __str__(self):

@@ -48,20 +48,14 @@
 
     <h2>Recent Transactions</h2>
 
+    {% for expense in expenses %}
     <div class="transaction">
-        <p>Food & Groceries</p>
-        <p>- ₹500</p>
+        <p>{{ expense.title }}</p>
+        <p>- ₹{{ expense.amount }}</p>
     </div>
-
-    <div class="transaction">
-        <p>Travel</p>
-        <p>- ₹200</p>
-    </div>
-
-    <div class="transaction">
-        <p>Monthly Income</p>
-        <p>+ ₹5,000</p>
-    </div>
+{% empty %}
+    <p>No expenses added yet.</p>
+{% endfor %}
 
 </div>
 
