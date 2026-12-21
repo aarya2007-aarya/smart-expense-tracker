@@ -1,67 +1,132 @@
+
+{% load static %}
+
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Expense Tracker</title>
-
-    {% load static %}
-
-  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <title>Dashboard | My Wallet</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 
 <body>
 
-    <div class="dashboard">
+<div class="dashboard">
 
-        <aside class="sidebar">
-            <h2>My Wallet ♡</h2>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2>My Wallet ♡</h2>
 
+        <nav>
             <p>Dashboard</p>
             <p>Transactions</p>
             <p>Budget</p>
             <p>Savings</p>
+        </nav>
+    </aside>
 
-        </aside>
-                <main class="main-content">
+    <!-- Main Dashboard -->
+    <main class="main-content">
 
-            <h1>Hello, Welcome Back! ♡</h1>
+        <!-- Header -->
+        <div class="page-header">
+            <div>
+                <p class="eyebrow">YOUR FINANCES</p>
+                <h1>Hello, Welcome Back! ♡</h1>
+                <p class="page-subtitle">
+                    Let's make every rupee count.
+                </p>
+            </div>
 
-            <p>Let's manage your money smartly today.</p>
-            <div class="cards">
+            <div class="header-date">
+                MY FINANCIAL SPACE
+            </div>
+        </div>
 
-    <div class="card income">
-        <h3>Total Income</h3>
-        <h2>₹5,000</h2>
-    </div>
+        <!-- Summary Cards -->
+        <div class="cards">
 
-    <div class="card expense">
-        <h3>Total Expenses</h3>
-        <h2>₹2,000</h2>
-    </div>
+            <div class="card income">
+                <p class="eyebrow">MONEY RECEIVED</p>
+                <h3>Total Income</h3>
+                <h2>₹{{ total_income|floatformat:2 }}</h2>
+            </div>
 
-    <div class="card savings">
-        <h3>Total Savings</h3>
-        <h2>₹3,000</h2>
-    </div>
+            <div class="card expense">
+                <p class="eyebrow">MONEY SPENT</p>
+                <h3>Total Expenses</h3>
+                <h2>₹{{ total_expenses|floatformat:2 }}</h2>
+            </div>
+
+            <div class="card savings">
+                <p class="eyebrow">REMAINING MONEY</p>
+                <h3>Available Balance</h3>
+                <h2>₹{{ balance|floatformat:2 }}</h2>
+            </div>
+
+        </div>
+
+        <!-- Recent Transactions -->
+        <div class="transactions">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">YOUR ACTIVITY</p>
+                    <h2>Recent Transactions</h2>
+                </div>
+
+                <span class="transaction-count">
+                    {{ expenses|length }} entries
+                </span>
+            </div>
+
+            <div class="transaction-table">
+
+                <div class="transaction-header">
+                    <span>Description</span>
+                    <span>Category</span>
+                    <span>Type</span>
+                    <span>Amount</span>
+                </div>
+
+                {% for expense in expenses|slice:":5" %}
+
+                <div class="transaction">
+
+                    <p class="transaction-title">
+                        {{ expense.title }}
+                    </p>
+
+                    <p>{{ expense.category }}</p>
+
+                    <p>{{ expense.transaction_type }}</p>
+
+                    <p class="transaction-amount">
+                        {% if expense.transaction_type == 'Income' %}
+                            + ₹{{ expense.amount }}
+                        {% else %}
+                            - ₹{{ expense.amount }}
+                        {% endif %}
+                    </p>
+
+                </div>
+
+                {% empty %}
+
+                <p>No transactions yet. Start by adding your first transaction!</p>
+
+                {% endfor %}
+
+            </div>
+
+            <a href="{% url 'transactions' %}" class="view-all">
+                View All Transactions →
+            </a>
+
+        </div>
+
+    </main>
 
 </div>
-<div class="transactions">
-
-    <h2>Recent Transactions</h2>
-
-    {% for expense in expenses %}
-    <div class="transaction">
-        <p>{{ expense.title }}</p>
-        <p>- ₹{{ expense.amount }}</p>
-    </div>
-{% empty %}
-    <p>No expenses added yet.</p>
-{% endfor %}
-
-</div>
-
-        </main>
-
-    </div>
 
 </body>
 </html>

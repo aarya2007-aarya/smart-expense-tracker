@@ -12,6 +12,7 @@
 
     <div class="dashboard">
 
+        <!-- Sidebar -->
         <aside class="sidebar">
             <h2>My Wallet ♡</h2>
 
@@ -23,47 +24,106 @@
             </nav>
         </aside>
 
+        <!-- Main Content -->
         <main class="main-content">
 
-            <h1>My Transactions ♡</h1>
-            <p>Manage your income and expenses here.</p>
+            <!-- Page Header -->
+            <div class="page-header">
+                <div>
+                    <p class="eyebrow">YOUR FINANCES</p>
+                    <h1>Transactions</h1>
+                    <p class="page-subtitle">
+                        A clear view of where your money goes.
+                    </p>
+                </div>
 
+                <div class="header-date">
+                    PERSONAL FINANCE
+                </div>
+            </div>
+
+            <!-- Add Transaction -->
             <h2>Add New Transaction</h2>
 
             <div class="transactions">
                 <form method="POST">
                     {% csrf_token %}
                     {{ form.as_p }}
-                    <button type="submit">Add Transaction</button>
+
+                    <button type="submit">
+                        + Add Transaction
+                    </button>
                 </form>
             </div>
 
+            <!-- All Transactions -->
             <div class="transactions">
-                <h2>All Transactions</h2>
 
-                {% for expense in expenses %}
-
-                    <div class="transaction">
-                        <p>{{ expense.title }}</p>
-                        <p>₹{{ expense.amount }}</p>
-                        <p>{{ expense.category }}</p>
-                        <p>{{ expense.transaction_type }}</p>
-
-                        <a href="{% url 'edit_transaction' expense.id %}">
-                            Edit
-                        </a>
-
-                        <form method="POST" action="{% url 'delete_transaction' expense.id %}">
-                            {% csrf_token %}
-                            <button type="submit">Delete</button>
-                        </form>
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">YOUR ACTIVITY</p>
+                        <h2>Recent Transactions</h2>
                     </div>
 
-                {% empty %}
+                    <span class="transaction-count">
+                        {{ expenses|length }} entries
+                    </span>
+                </div>
 
-                    <p>No transactions added yet.</p>
+                <div class="transaction-table">
 
-                {% endfor %}
+                    <div class="transaction-header">
+                        <span>Description</span>
+                        <span>Category</span>
+                        <span>Type</span>
+                        <span>Amount</span>
+                        <span>Actions</span>
+                    </div>
+
+                    {% for expense in expenses %}
+
+                        <div class="transaction">
+
+                            <p class="transaction-title">
+                                {{ expense.title }}
+                            </p>
+
+                            <p>{{ expense.category }}</p>
+
+                            <p>{{ expense.transaction_type }}</p>
+
+                            <p class="transaction-amount">
+                                ₹{{ expense.amount }}
+                            </p>
+
+                            <div class="transaction-actions">
+
+                                <a href="{% url 'edit_transaction' expense.id %}">
+                                    Edit
+                                </a>
+
+                                <form method="POST"
+                                      action="{% url 'delete_transaction' expense.id %}">
+
+                                    {% csrf_token %}
+
+                                    <button type="submit">
+                                        Delete
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </div>
+
+                    {% empty %}
+
+                        <p>No transactions added yet.</p>
+
+                    {% endfor %}
+
+                </div>
 
             </div>
 
