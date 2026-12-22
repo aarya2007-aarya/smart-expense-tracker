@@ -1,4 +1,8 @@
+
 from django.db import models
+from django.utils import timezone
+
+
 class Expense(models.Model):
 
     title = models.CharField(max_length=100)
@@ -7,11 +11,13 @@ class Expense(models.Model):
 
     category = models.CharField(max_length=50)
 
-    transaction_type = models.CharField(max_length=10, default='Expense')
+    transaction_type = models.CharField(
+        max_length=10,
+        default='Expense'
+    )
 
-    date = models.DateField(auto_now_add=True)
+    date = models.DateField(default=timezone.localdate)
 
     def __str__(self):
         return self.title
 
-# Create your models here.

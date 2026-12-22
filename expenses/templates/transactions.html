@@ -10,126 +10,241 @@
 
 <body>
 
-    <div class="dashboard">
+<div class="dashboard">
 
-        <!-- Sidebar -->
-        <aside class="sidebar">
-            <h2>My Wallet ♡</h2>
+    <!-- Sidebar -->
+    <aside class="sidebar">
 
-            <nav>
-                <p>Dashboard</p>
-                <p>Transactions</p>
-                <p>Budget</p>
-                <p>Savings</p>
-            </nav>
-        </aside>
+        <h2>My Wallet ♡</h2>
 
-        <!-- Main Content -->
-        <main class="main-content">
+        <nav style="display: flex; flex-direction: column; gap: 12px;">
 
-            <!-- Page Header -->
-            <div class="page-header">
+            <a href="{% url 'home' %}"
+               style="display:block; padding:13px 16px; color:#F5EBDD; text-decoration:none; border-radius:10px;">
+                Dashboard
+            </a>
+
+            <a href="{% url 'transactions' %}"
+               style="display:block; padding:13px 16px; color:#F5EBDD; text-decoration:none; border-radius:10px;">
+                Transactions
+            </a>
+
+            <a href="#"
+               style="display:block; padding:13px 16px; color:#F5EBDD; text-decoration:none; border-radius:10px;">
+                Budget
+            </a>
+
+            <a href="#"
+               style="display:block; padding:13px 16px; color:#F5EBDD; text-decoration:none; border-radius:10px;">
+                Savings
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Page Header -->
+        <div class="page-header">
+
+            <div>
+                <p class="eyebrow">YOUR FINANCES</p>
+
+                <h1>Transactions</h1>
+
+                <p class="page-subtitle">
+                    Keep track of your income and daily spending.
+                </p>
+            </div>
+
+            <div class="header-date">
+                PERSONAL FINANCE
+            </div>
+
+        </div>
+
+
+        <!-- Monthly Income -->
+        <div class="transactions">
+
+            <p class="eyebrow">MONEY RECEIVED</p>
+
+            <h2>Add Monthly Income</h2>
+
+            <p class="page-subtitle">
+                Record your stipend, salary, or other income.
+            </p>
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <input type="hidden" name="form_type" value="income">
+
+                {{ income_form.as_p }}
+
+                <button type="submit">
+                    + Add Income
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- Daily Expense -->
+        <div class="transactions">
+
+            <p class="eyebrow">MONEY SPENT</p>
+
+            <h2>Add Daily Expense</h2>
+
+            <p class="page-subtitle">
+                Record your food, shopping, travel, and other expenses.
+            </p>
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <input type="hidden" name="form_type" value="expense">
+
+                {{ expense_form.as_p }}
+
+                <button type="submit">
+                    + Add Expense
+                </button>
+
+            </form>
+
+        </div>
+
+
+<!-- Bonus Money Form -->
+<div class="transactions">
+
+    <p class="eyebrow">A LITTLE EXTRA ♡</p>
+
+    <h2>Bonus Money</h2>
+
+    <p class="page-subtitle">
+        Record gifts, freelance payments, refunds or bonuses.
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <input type="hidden" name="form_type" value="bonus">
+
+        {{ bonus_form.as_p }}
+
+        <button type="submit">
+            Add Bonus Money
+        </button>
+
+    </form>
+
+</div>
+
+
+
+        <!-- Transaction History -->
+        <div class="transactions">
+
+            <div class="section-heading">
+
                 <div>
-                    <p class="eyebrow">YOUR FINANCES</p>
-                    <h1>Transactions</h1>
-                    <p class="page-subtitle">
-                        A clear view of where your money goes.
+                    <p class="eyebrow">YOUR ACTIVITY</p>
+                    <h2>Transaction History</h2>
+                </div>
+
+                <span class="transaction-count">
+                    {{ expenses|length }} entries
+                </span>
+
+            </div>
+
+
+           <div class="transaction-header">
+                <span>Description</span>
+                <span>Category</span>
+                <span>Date</span>
+                <span>Income</span>
+                <span>Expense</span>
+                <span>Actions</span>
+            </div>
+
+
+                <!-- Transaction Rows -->
+                {% for expense in expenses %}
+
+                <div class="transaction">
+
+                    <p class="transaction-title">
+                        {{ expense.title }}
                     </p>
-                </div>
 
-                <div class="header-date">
-                    PERSONAL FINANCE
-                </div>
-            </div>
+                    <p>{{ expense.category }}</p>
+                    <p>{{ expense.date|date:"d M Y" }}</p>
 
-            <!-- Add Transaction -->
-            <h2>Add New Transaction</h2>
+                    <p class="income-amount">
 
-            <div class="transactions">
-                <form method="POST">
-                    {% csrf_token %}
-                    {{ form.as_p }}
+                        {% if expense.transaction_type == 'Income' %}
+                            + ₹{{ expense.amount }}
+                        {% else %}
+                            —
+                        {% endif %}
 
-                    <button type="submit">
-                        + Add Transaction
-                    </button>
-                </form>
-            </div>
+                    </p>
 
-            <!-- All Transactions -->
-            <div class="transactions">
+                    <p class="expense-amount">
 
-                <div class="section-heading">
-                    <div>
-                        <p class="eyebrow">YOUR ACTIVITY</p>
-                        <h2>Recent Transactions</h2>
+                        {% if expense.transaction_type == 'Expense' %}
+                            - ₹{{ expense.amount }}
+                        {% else %}
+                            —
+                        {% endif %}
+
+                    </p>
+
+
+                    <div class="transaction-actions">
+
+                        <a href="{% url 'edit_transaction' expense.id %}">
+                            Edit
+                        </a>
+
+                        <form method="POST"
+                              action="{% url 'delete_transaction' expense.id %}">
+
+                            {% csrf_token %}
+
+                            <button type="submit">
+                                Delete
+                            </button>
+
+                        </form>
+
                     </div>
 
-                    <span class="transaction-count">
-                        {{ expenses|length }} entries
-                    </span>
                 </div>
 
-                <div class="transaction-table">
+                {% empty %}
 
-                    <div class="transaction-header">
-                        <span>Description</span>
-                        <span>Category</span>
-                        <span>Type</span>
-                        <span>Amount</span>
-                        <span>Actions</span>
-                    </div>
+                <p>No transactions added yet.</p>
 
-                    {% for expense in expenses %}
-
-                        <div class="transaction">
-
-                            <p class="transaction-title">
-                                {{ expense.title }}
-                            </p>
-
-                            <p>{{ expense.category }}</p>
-
-                            <p>{{ expense.transaction_type }}</p>
-
-                            <p class="transaction-amount">
-                                ₹{{ expense.amount }}
-                            </p>
-
-                            <div class="transaction-actions">
-
-                                <a href="{% url 'edit_transaction' expense.id %}">
-                                    Edit
-                                </a>
-
-                                <form method="POST"
-                                      action="{% url 'delete_transaction' expense.id %}">
-
-                                    {% csrf_token %}
-
-                                    <button type="submit">
-                                        Delete
-                                    </button>
-
-                                </form>
-
-                            </div>
-
-                        </div>
-
-                    {% empty %}
-
-                        <p>No transactions added yet.</p>
-
-                    {% endfor %}
-
-                </div>
+                {% endfor %}
 
             </div>
 
-        </main>
+        </div>
 
-    </div>
+    </main>
+
+</div>
 
 </body>
 </html>
