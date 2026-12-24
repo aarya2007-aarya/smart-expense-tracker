@@ -524,3 +524,182 @@ button:hover {
 .sidebar nav p {
     margin-bottom: 28px;
 }
+
+/* =================================
+   DASHBOARD SPENDING ANALYSIS
+================================= */
+
+.bonus-card {
+    background: #E5E9DC;
+}
+
+.dashboard-bottom {
+    display: grid;
+    grid-template-columns: 1.7fr 1fr;
+    gap: 24px;
+    margin-top: 30px;
+    align-items: stretch;
+}
+
+/* Spending Section */
+
+.spending-section {
+    background: #FFFCF8;
+    padding: 28px;
+    border-radius: 18px;
+    border: 1px solid #EADFD4;
+    align-self: start;
+}
+
+.spending-content {
+    margin-top: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.spending-item {
+    width: 100%;
+}
+
+.spending-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.spending-category {
+    font-size: 14px;
+    font-weight: 600;
+    color: #634638;
+}
+
+.spending-amount {
+    font-size: 13px;
+    color: #634638;
+    text-align: right;
+}
+
+.spending-percentage {
+    color: #9B887B;
+    font-size: 12px;
+}
+
+.progress-track {
+    width: 100%;
+    height: 9px;
+    background: #F0E8DF;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #B8795C;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+.empty-spending {
+    text-align: center;
+    padding: 35px 10px;
+    color: #8B7668;
+}
+
+.empty-spending p {
+    font-family: Georgia, serif;
+    font-size: 18px;
+    color: #634638;
+}
+
+.empty-spending span {
+    font-size: 13px;
+}
+
+
+/* =================================
+   YOUR PROGRESS SECTION
+================================= */
+
+.progress-section {
+    background: #E5E9DC;
+    padding: 28px;
+    border-radius: 18px;
+    border: 1px solid #D8DFCE;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.progress-section h2 {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    color: #634638;
+    margin: 12px 0 22px;
+}
+
+.progress-icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: #FFFCF8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 27px;
+    color: #B8795C;
+    margin-bottom: 20px;
+}
+
+.progress-message {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    line-height: 1.7;
+    color: #634638;
+}
+
+.progress-divider {
+    width: 45px;
+    height: 2px;
+    background: #B8795C;
+    margin: 22px 0;
+}
+
+.progress-footer {
+    font-size: 12px;
+    line-height: 1.6;
+    color: #7D7463;
+}
+
+
+/* =================================
+   RESPONSIVE DASHBOARD
+================================= */
+
+@media (max-width: 900px) {
+
+    .dashboard-bottom {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .spending-section,
+    .progress-section {
+        padding: 20px;
+    }
+
+    .spending-info {
+        align-items: flex-start;
+    }
+
+    .spending-amount {
+        font-size: 12px;
+    }
+
+}
+

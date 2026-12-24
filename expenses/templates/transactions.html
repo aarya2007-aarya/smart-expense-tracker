@@ -192,11 +192,15 @@
 
                     <p class="income-amount">
 
-                        {% if expense.transaction_type == 'Income' %}
-                            + ₹{{ expense.amount }}
-                        {% else %}
-                            —
-                        {% endif %}
+                        {% if expense.transaction_type == 'Income' or expense.transaction_type == 'Bonus' %}
+    <span style="color: #536747;">
+        +₹{{ expense.amount }}
+    </span>
+{% else %}
+    <span style="color: #B8795C;">
+        -₹{{ expense.amount }}
+    </span>
+{% endif %}
 
                     </p>
 

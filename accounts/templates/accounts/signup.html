@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Account | Smart Expense Tracker</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #F5EEE6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px 0;
+        }
+
+        .signup-box {
+            background: #FFFCF8;
+            padding: 35px;
+            border-radius: 18px;
+            width: 350px;
+            max-width: calc(100% - 40px);
+            box-shadow: 0 5px 20px #00000010;
+        }
+
+        h2 {
+            color: #634638;
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            box-sizing: border-box;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #634638;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .helptext {
+            font-size: 12px;
+            color: #777;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="signup-box">
+
+    <h2>Create Your Account 🤎</h2>
+
+    <p>Start managing your money smarter.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <p style="font-size: 12px; color: #777;">
+            Your starting bank balance helps us estimate
+            your available money and track your savings.
+        </p>
+
+        <button type="submit">Sign Up</button>
+    </form>
+
+    <p style="text-align: center; margin-top: 20px;">
+        Already have an account?
+        <a href="{% url 'login' %}" style="color: #A96143;">
+            Login
+        </a>
+    </p>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,190 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Savings History | My Wallet</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        .history-container {
+            background: #FFFCF8;
+            padding: 25px;
+            border-radius: 18px;
+            margin-top: 25px;
+        }
+
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .history-table th,
+        .history-table td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid #EDE3D9;
+        }
+
+        .history-table th {
+            color: #806B5D;
+            font-size: 12px;
+        }
+
+        .positive {
+            color: #63836A;
+            font-weight: 600;
+        }
+
+        .negative {
+            color: #B65F50;
+            font-weight: 600;
+        }
+
+        .empty-history {
+            text-align: center;
+            padding: 40px 15px;
+            color: #806B5D;
+        }
+
+        @media (max-width: 700px) {
+            .history-container {
+                overflow-x: auto;
+            }
+
+            .history-table {
+                min-width: 600px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+
+        <h2>My Wallet ♡</h2>
+
+        <nav style="display:flex; flex-direction:column; gap:12px;">
+
+            <a href="{% url 'home' %}"
+               style="display:block; padding:13px 16px; color:#F5EBDD; text-decoration:none; border-radius:10px;">
+                Dashboard
+            </a>
+
+            <a href="{% url 'transactions' %}"
+               style="display:block; padding:13px 16px; color:#F5EBDD; text-decoration:none; border-radius:10px;">
+                Transactions
+            </a>
+
+            <a href="{% url 'savings_history' %}"
+               style="display:block; padding:13px 16px; color:#F5EBDD; text-decoration:none; border-radius:10px;">
+                Savings History
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <div class="page-header">
+
+            <div>
+                <p class="eyebrow">YOUR FINANCIAL JOURNEY</p>
+
+                <h1>My Savings History ♡</h1>
+
+                <p class="page-subtitle">
+                    Every little saving adds up.
+                </p>
+            </div>
+
+        </div>
+
+
+        <section class="history-container">
+
+            <h2>Your Salary Cycles</h2>
+
+            <p class="page-subtitle">
+                See how much you received, spent and saved in each cycle.
+            </p>
+
+            {% if history %}
+
+            <table class="history-table">
+
+                <thead>
+                    <tr>
+                        <th>Salary Received</th>
+                        <th>Next Salary</th>
+                        <th>Income</th>
+                        <th>Expenses</th>
+                        <th>Savings</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for item in history %}
+
+                    <tr>
+                        <td>{{ item.salary_date|date:"d M Y" }}</td>
+
+                        <td>
+                            {% if item.next_salary_date %}
+                                {{ item.next_salary_date|date:"d M Y" }}
+                            {% else %}
+                                —
+                            {% endif %}
+                        </td>
+
+                        <td>₹{{ item.income|floatformat:2 }}</td>
+
+                        <td>₹{{ item.expenses|floatformat:2 }}</td>
+
+                        <td class="{% if item.savings >= 0 %}positive{% else %}negative{% endif %}">
+                            ₹{{ item.savings|floatformat:2 }}
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            {% else %}
+
+            <div class="empty-history">
+
+                <h3>No savings history yet ♡</h3>
+
+                <p>
+                    Add your salary transactions to start building
+                    your savings history.
+                </p>
+
+            </div>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

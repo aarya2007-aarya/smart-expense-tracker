@@ -2,11 +2,15 @@
 {% load static %}
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Dashboard | My Wallet</title>
+
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 
 <body>
@@ -18,7 +22,7 @@
 
         <h2>My Wallet ♡</h2>
 
-        <nav style="display: flex; flex-direction: column; gap: 12px;">
+        <nav style="display:flex; flex-direction:column; gap:12px;">
 
             <a href="{% url 'home' %}"
                style="display:block; padding:13px 16px; color:#F5EBDD; text-decoration:none; border-radius:10px;">
@@ -30,14 +34,14 @@
                 Transactions
             </a>
 
-            <a href="#"
-               style="display:block; padding:13px 16px; color:#F5EBDD; text-decoration:none; border-radius:10px;">
-                Budget
-            </a>
+           <a href="{% url 'savings_history' %}"
+   style="display:block; padding:13px 16px; color:#F5EBDD; text-decoration:none; border-radius:10px;">
+    Savings History
+</a>
 
             <a href="#"
                style="display:block; padding:13px 16px; color:#F5EBDD; text-decoration:none; border-radius:10px;">
-                Savings
+                My Money Wrapped
             </a>
 
         </nav>
@@ -53,6 +57,7 @@
 
             <div>
                 <p class="eyebrow">YOUR FINANCES</p>
+
                 <h1>Hello, Welcome Back! ♡</h1>
 
                 <p class="page-subtitle">
@@ -60,358 +65,179 @@
                 </p>
             </div>
 
-            <div class="header-date">
-                THIS MONTH
-            </div>
+           <div class="header-date">
+    <p class="eyebrow">YOUR TOTAL SAVINGS</p>
+
+    <h2>₹{{ total_savings|floatformat:2 }}</h2>
+
+    <p>Accumulated across all salary cycles ♡</p>
+</div>
 
         </div>
 
 
-        <!-- Monthly Summary Cards -->
-        <div class="cards">
+        <!-- Financial Summary -->
+        <div class="cards"
+             style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));">
 
+            <!-- Money Received -->
             <div class="card income">
+
                 <p class="eyebrow">MONEY RECEIVED</p>
-                <h3>Monthly Income</h3>
+
+                <h3>Total Income</h3>
+
                 <h2>₹{{ total_income|floatformat:2 }}</h2>
-            </div>
 
-            <div class="card expense">
-                <p class="eyebrow">MONEY SPENT</p>
-                <h3>Monthly Expenses</h3>
-                <h2>₹{{ total_expenses|floatformat:2 }}</h2>
-            </div>
-
-            <div class="card savings">
-                <p class="eyebrow">MONEY LEFT</p>
-                <h3>Remaining Balance</h3>
-                <h2>₹{{ balance|floatformat:2 }}</h2>
-            </div>
-
-        </div>
-        <!-- Monthly Spending Comparison -->
-<div class="transactions">
-
-    <p class="eyebrow">MONTHLY COMPARISON</p>
-
-<!-- Savings Projection -->
-<div class="transactions">
-
-    <p class="eyebrow">LOOKING AHEAD</p>
-
-    <h2>Your Savings Projection ♡</h2>
-
-    <p class="page-subtitle">
-        See what your money could add up to over time.
-    </p>
-
-    {% if balance > 0 %}
-
-        <div style="display: grid;
-                    grid-template-columns: repeat(3, 1fr);
-                    gap: 15px;
-                    margin-top: 25px;">
-
-            <div style="background: #F5EEE6;
-                        padding: 20px;
-                        border-radius: 14px;">
-                <p>3 Months</p>
-                <h3>₹{{ projected_savings_3|floatformat:2 }}</h3>
-            </div>
-
-            <div style="background: #E5E9DC;
-                        padding: 20px;
-                        border-radius: 14px;">
-                <p>6 Months</p>
-                <h3>₹{{ projected_savings_6|floatformat:2 }}</h3>
-            </div>
-
-            <div style="background: #F5EEE6;
-                        padding: 20px;
-                        border-radius: 14px;">
-                <p>12 Months</p>
-                <h3>₹{{ projected_savings_12|floatformat:2 }}</h3>
-            </div>
-
-        </div>
-
-    {% else %}
-
-        <p style="margin-top: 20px;">
-            Add income and manage your expenses to see your
-            potential savings projection here.
-        </p>
-
-    {% endif %}
-
-    <div style="background: #FFF4E8;
-                padding: 16px;
-                border-radius: 12px;
-                margin-top: 20px;">
-
-        <p style="font-size: 13px;
-                  color: #80634F;
-                  line-height: 1.7;
-                  margin: 0;">
-
-            <strong>Important note ♡</strong><br>
-
-            These figures are estimates based on your current
-            monthly remaining balance. Actual savings may vary
-            depending on your income, expenses, unexpected costs
-            and financial decisions. This is not a guarantee of
-            future savings or investment returns.
-
-            These projections do not include investment returns.
-
-        </p>
-
-    </div>
-
-</div>
-
-
-    <h2>Your Spending Trend</h2>
-
-    <p class="page-subtitle">
-        Comparing this month with last month.
-    </p>
-
-    {% if previous_expenses > 0 %}
-
-        {% if expense_change > 0 %}
-            <h3 style="color: #B8795C;">
-                ↑ You spent ₹{{ expense_change|floatformat:2 }} more
-            </h3>
-
-        {% elif expense_change < 0 %}
-            <h3 style="color: #536747;">
-                ↓ You spent ₹{{ expense_change|floatformat:2|cut:"-" }} less
-            </h3>
-
-        {% else %}
-            <h3>Your spending is unchanged.</h3>
-        {% endif %}
-
-        <p>
-            Spending change:
-            {{ expense_change_percent|floatformat:1 }}%
-        </p>
-
-    {% else %}
-
-        <p>
-            No previous-month expense data available for comparison yet.
-        </p>
-
-    {% endif %}
-
-</div>
-
-
-        <!-- Spending Breakdown -->
-        <div class="transactions">
-
-            <div class="section-heading">
-
-                <div>
-                    <p class="eyebrow">UNDERSTAND YOUR MONEY</p>
-                    <h2>Spending Breakdown</h2>
-
-                    <p class="page-subtitle">
-                        See where your money goes this month.
-                    </p>
-                </div>
-
-            </div>
-
-            {% if category_totals %}
-
-                <div style="max-width: 450px; margin: auto;">
-                    <canvas id="spendingChart"></canvas>
-                </div>
-
-            {% else %}
-
-                <p>No expense data available for this month yet.</p>
-
-            {% endif %}
-
-        </div>
-
-<!-- Smart Money Tips -->
-<div class="transactions">
-
-    <p class="eyebrow">YOUR PERSONAL MONEY ASSISTANT</p>
-
-    <h2>Smart Money Tips ♡</h2>
-
-    <p class="page-subtitle">
-        Suggestions based on your monthly financial activity.
-    </p>
-
-    <div style="
-        background: #E5E9DC;
-        padding: 22px;
-        border-radius: 14px;
-        margin-top: 18px;
-    ">
-
-        <h3 style="color: #536747;">
-            Your Savings Insight
-        </h3>
-
-        <p style="
-            color: #46533D;
-            font-size: 15px;
-            line-height: 1.8;
-        ">
-            {{ savings_suggestion }}
-        </p>
-
-    </div>
-
-</div>
-
-
-
-        <!-- Recent Transactions -->
-        <div class="transactions">
-
-            <div class="section-heading">
-
-                <div>
-                    <p class="eyebrow">YOUR ACTIVITY</p>
-                    <h2>Recent Transactions</h2>
-                </div>
-
-                <span class="transaction-count">
-                    {{ expenses|length }} entries
-                </span>
-
-            </div>
-
-
-            <div class="transaction-table">
-
-                <div class="transaction-header">
-
-                    <span>Description</span>
-                    <span>Category</span>
-                    <span>Type</span>
-                    <span>Amount</span>
-
-                </div>
-
-
-                {% for expense in expenses|slice:":5" %}
-
-                <div class="transaction">
-
-                    <p class="transaction-title">
-                        {{ expense.title }}
-                    </p>
-
-                    <p>{{ expense.category }}</p>
-
-                    <p>{{ expense.transaction_type }}</p>
-
-                    <p class="transaction-amount">
-
-                        {% if expense.transaction_type == 'Income' %}
-                            + ₹{{ expense.amount }}
-                        {% else %}
-                            - ₹{{ expense.amount }}
-                        {% endif %}
-
-                    </p>
-
-                </div>
-
-                {% empty %}
-
-                <p>
-                    No transactions yet. Start by adding your first transaction!
+                <p style="font-size:12px;">
+                    Salary + Bonus Money
                 </p>
 
-                {% endfor %}
+            </div>
+
+
+            <!-- Money Spent -->
+            <div class="card expense">
+
+                <p class="eyebrow">MONEY SPENT</p>
+
+                <h3>Total Expenses</h3>
+
+                <h2>₹{{ total_expenses|floatformat:2 }}</h2>
 
             </div>
 
 
-            <a href="{% url 'transactions' %}" class="view-all">
-                View All Transactions →
-            </a>
+            <!-- Money Left -->
+            <div class="card savings">
+
+                <p class="eyebrow">MONEY LEFT</p>
+
+                <h3>Remaining Balance</h3>
+
+                <h2>₹{{ balance|floatformat:2 }}</h2>
+
+            </div>
+
+
+            <!-- Bonus Money -->
+            <div class="card bonus-card">
+
+                <p class="eyebrow">EXTRA EARNINGS</p>
+
+                <h3>Bonus Money ♡</h3>
+
+                <h2>₹{{ bonus_money|floatformat:2 }}</h2>
+
+                <p style="font-size:12px;">
+                    Freelance, gifts, refunds and bonuses
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Spending Analysis and Progress -->
+        <div class="dashboard-bottom">
+
+            <!-- Spending Breakdown -->
+            <section class="spending-section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <p class="eyebrow">YOUR SPENDING HABITS</p>
+
+                        <h2>Where Does Your Money Go?</h2>
+
+                        <p class="page-subtitle">
+                            A little look at where your money goes.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="spending-content">
+
+                    {% for category in category_totals %}
+
+                    <div class="spending-item">
+
+                        <div class="spending-info">
+
+                            <span class="spending-category">
+                                {{ category.category_display }}
+                            </span>
+
+                            <span class="spending-amount">
+                                ₹{{ category.total|floatformat:2 }}
+                                <span class="spending-percentage">
+                                    ({{ category.percentage }}%)
+                                </span>
+                            </span>
+
+                        </div>
+
+                        <div class="progress-track">
+
+                            <div class="progress-fill"
+                                 style="width:{{ category.percentage }}%;">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    {% empty %}
+
+                    <div class="empty-spending">
+
+                        <p>No expenses recorded yet ♡</p>
+
+                        <span>
+                            Your spending breakdown will appear here
+                            once you add your expenses.
+                        </span>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+
+            <!-- Your Progress -->
+            <section class="progress-section">
+
+                <p class="eyebrow">A LITTLE FINANCIAL CHECK-IN</p>
+
+                <h2>Your Progress ♡</h2>
+
+                <div class="progress-icon">
+                    ♡
+                </div>
+
+                <p class="progress-message">
+                    {{ progress_message }}
+                </p>
+
+                <div class="progress-divider"></div>
+
+                <p class="progress-footer">
+                    Small steps today, happier finances tomorrow.
+                </p>
+
+            </section>
 
         </div>
 
     </main>
 
 </div>
-
-
-<!-- Chart.js Spending Chart -->
-{% if category_totals %}
-
-<script>
-
-const categoryLabels = [
-    {% for item in category_totals %}
-        "{{ item.category|escapejs }}",
-    {% endfor %}
-];
-
-const categoryAmounts = [
-    {% for item in category_totals %}
-        {{ item.total }},
-    {% endfor %}
-];
-
-const ctx = document.getElementById('spendingChart');
-
-new Chart(ctx, {
-
-    type: 'doughnut',
-
-    data: {
-
-        labels: categoryLabels,
-
-        datasets: [{
-            data: categoryAmounts,
-
-            backgroundColor: [
-                '#B8795C',
-                '#E5E9DC',
-                '#E9DFD1',
-                '#A96143',
-                '#D9BBA8',
-                '#80604E'
-            ],
-
-            borderWidth: 3,
-            borderColor: '#FFFCF8'
-        }]
-
-    },
-
-    options: {
-
-        responsive: true,
-
-        plugins: {
-            legend: {
-                position: 'bottom'
-            }
-        }
-
-    }
-
-});
-
-</script>
-
-{% endif %}
 
 </body>
 </html>
