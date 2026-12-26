@@ -1,0 +1,264 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Budgets | My Wallet</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        .budget-hero {
+            background: #E5E9DC;
+            padding: 30px;
+            border-radius: 18px;
+            margin-top: 25px;
+        }
+
+        .budget-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+            margin-top: 25px;
+        }
+
+        .budget-panel {
+            background: #FFFCF8;
+            border: 1px solid #E9DED2;
+            padding: 25px;
+            border-radius: 18px;
+        }
+
+        .budget-panel h2,
+        .budget-card h3 {
+            color: #634638;
+        }
+
+        .budget-form label {
+            display: block;
+            margin: 14px 0 6px;
+            color: #634638;
+            font-weight: 600;
+        }
+
+        .budget-form input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            border: 1px solid #DCCBBE;
+            border-radius: 9px;
+            background: #FFFCF8;
+        }
+
+        .budget-button {
+            padding: 12px 18px;
+            margin-top: 15px;
+            background: #634638;
+            color: #FFF8F0;
+            border: none;
+            border-radius: 9px;
+            cursor: pointer;
+        }
+
+        .budget-card {
+            background: #F5EEE6;
+            padding: 20px;
+            border-radius: 14px;
+            margin-top: 18px;
+        }
+
+        .budget-progress {
+            width: 100%;
+            height: 11px;
+            background: #E2D7CC;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .budget-progress-fill {
+            height: 100%;
+            background: #82936B;
+            border-radius: 20px;
+        }
+
+        .budget-warning {
+            color: #A94442;
+            font-weight: 600;
+        }
+
+        .budget-success {
+            color: #536747;
+            font-weight: 600;
+        }
+
+        .budget-delete {
+            background: #A96143;
+        }
+
+        .budget-error {
+            color: #A94442;
+            font-size: 13px;
+        }
+
+        @media (max-width: 700px) {
+            .budget-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    {% include 'includes/sidebar.html' %}
+
+    <main class="main-content">
+
+        <div class="page-header">
+            <div>
+                <p class="eyebrow">PLAN YOUR SPENDING</p>
+                <h1>Manage Your Budgets ♡</h1>
+                <p class="page-subtitle">
+                    Give every category a spending limit and stay in control.
+                </p>
+            </div>
+        </div>
+
+        <section class="budget-hero">
+            <p class="eyebrow">YOUR CURRENT SALARY CYCLE</p>
+
+            <h2>
+                {{ cycle_start|date:"d M Y" }}
+                – {{ cycle_end|date:"d M Y" }}
+            </h2>
+
+            <p>
+                Set spending limits that work with your salary cycle.
+            </p>
+        </section>
+
+        <div class="budget-grid">
+
+            <section class="budget-panel">
+
+                <p class="eyebrow">SET A LIMIT</p>
+                <h2>Create a Budget</h2>
+
+                <form method="POST" class="budget-form">
+                    {% csrf_token %}
+
+                    {% for error in form.non_field_errors %}
+                        <p class="budget-error">{{ error }}</p>
+                    {% endfor %}
+
+                    <label for="{{ form.category.id_for_label }}">
+                        Expense Category
+                    </label>
+
+                    {{ form.category }}
+
+                    {% for error in form.category.errors %}
+                        <p class="budget-error">{{ error }}</p>
+                    {% endfor %}
+
+                    <label for="{{ form.amount_limit.id_for_label }}">
+                        Budget Limit (₹)
+                    </label>
+
+                    {{ form.amount_limit }}
+
+                    {% for error in form.amount_limit.errors %}
+                        <p class="budget-error">{{ error }}</p>
+                    {% endfor %}
+
+                    <button type="submit" class="budget-button">
+                        + Create Budget
+                    </button>
+                </form>
+
+            </section>
+
+            <section class="budget-panel">
+
+                <p class="eyebrow">YOUR SPENDING LIMITS</p>
+                <h2>Your Category Budgets</h2>
+
+                {% for budget in budgets %}
+
+                    <div class="budget-card">
+
+                        <h3>{{ budget.category }}</h3>
+
+                        <p>
+                            Budget:
+                            ₹{{ budget.amount_limit|floatformat:2 }}
+                        </p>
+
+                        <p>
+                            Spent:
+                            ₹{{ budget.spent|floatformat:2 }}
+                        </p>
+
+                        <p>
+                            Remaining:
+                            ₹{{ budget.remaining|floatformat:2 }}
+                        </p>
+
+                        <div class="budget-progress">
+                            <div class="budget-progress-fill"
+                                 style="width: {{ budget.percentage }}%;">
+                            </div>
+                        </div>
+
+                        {% if budget.exceeded %}
+                            <p class="budget-warning">
+                                Budget exceeded! Review your spending.
+                            </p>
+                        {% else %}
+                            <p class="budget-success">
+                                You're within your budget ♡
+                            </p>
+                        {% endif %}
+
+                        <form method="POST"
+                              action="{% url 'delete_budget' budget.id %}"
+                              onsubmit="return confirm('Delete this budget?');">
+
+                            {% csrf_token %}
+
+                            <button type="submit"
+                                    class="budget-button budget-delete">
+                                Delete Budget
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                {% empty %}
+
+                    <p>
+                        You haven't created any budgets yet.
+                        Start with your first category limit ♡
+                    </p>
+
+                {% endfor %}
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

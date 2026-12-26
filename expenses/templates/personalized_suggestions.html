@@ -1,0 +1,112 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personalized Suggestions | My Wallet</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    {% include 'includes/sidebar.html' %}
+
+    <main class="main-content">
+
+        <div class="page-header">
+            <div>
+                <p class="eyebrow">YOUR FINANCIAL GUIDANCE</p>
+                <h1>Personalized Suggestions ♡</h1>
+                <p class="page-subtitle">
+                    Small, realistic steps to make your money work better for you.
+                </p>
+            </div>
+        </div>
+
+        <section class="spending-section">
+            <p class="eyebrow">YOUR MONEY, YOUR STRATEGY</p>
+            <h2>Let's understand your money habits.</h2>
+            <p class="page-subtitle">
+                Your suggestions are based on your recorded income,
+                expenses and savings patterns.
+            </p>
+        </section>
+
+        <div class="cards">
+
+            <div class="card income">
+                <p class="eyebrow">TOTAL INCOME</p>
+                <h3>Money Received</h3>
+                <h2>₹{{ total_income|floatformat:2 }}</h2>
+            </div>
+
+            <div class="card expense">
+                <p class="eyebrow">TOTAL EXPENSES</p>
+                <h3>Money Spent</h3>
+                <h2>₹{{ total_expenses|floatformat:2 }}</h2>
+            </div>
+
+            <div class="card savings">
+                <p class="eyebrow">ACCUMULATED SAVINGS</p>
+                <h3>Money Retained</h3>
+                <h2>₹{{ total_savings|floatformat:2 }}</h2>
+            </div>
+
+        </div>
+
+        <section class="spending-section" style="margin-top:25px;">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">MADE FOR YOUR MONEY HABITS</p>
+                    <h2>Suggestions for You ♡</h2>
+                </div>
+            </div>
+
+            {% if suggestions %}
+
+                {% for suggestion in suggestions %}
+
+                    <div class="spending-item"
+                         style="padding:20px; margin-bottom:15px;">
+
+                        <h3>{{ suggestion.title }}</h3>
+
+                        <p class="page-subtitle">
+                            {{ suggestion.message }}
+                        </p>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="empty-spending">
+                    <h3>Your financial journey is just beginning ♡</h3>
+                    <p>
+                        Record your income and expenses regularly.
+                        Your personalized suggestions will appear here.
+                    </p>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+        <p class="page-subtitle" style="margin-top:20px;">
+            These are educational suggestions based on your recorded
+            transactions, not guaranteed financial outcomes.
+        </p>
+
+    </main>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,137 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Savings Goal | My Wallet</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        .edit-goal-card {
+            max-width: 600px;
+            margin-top: 30px;
+            padding: 30px;
+            background: #FFFCF8;
+            border: 1px solid #E9DED2;
+            border-radius: 18px;
+        }
+
+        .edit-goal-card h2 {
+            color: #634638;
+        }
+
+        .edit-goal-form label {
+            display: block;
+            margin-top: 18px;
+            margin-bottom: 7px;
+            color: #634638;
+            font-weight: 600;
+        }
+
+        .edit-goal-form input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            border: 1px solid #DCCBBE;
+            border-radius: 9px;
+            background: #FFFCF8;
+        }
+
+        .goal-button {
+            display: inline-block;
+            margin-top: 22px;
+            padding: 12px 20px;
+            background: #634638;
+            color: #FFF8F0;
+            border: none;
+            border-radius: 9px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .goal-button:hover {
+            background: #80604E;
+        }
+
+        .cancel-button {
+            margin-left: 10px;
+            color: #806B5D;
+            text-decoration: none;
+        }
+
+        .goal-error {
+            color: #A94442;
+            font-size: 13px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    {% include 'includes/sidebar.html' %}
+
+    <main class="main-content">
+
+        <div class="page-header">
+            <div>
+                <p class="eyebrow">YOUR FINANCIAL JOURNEY</p>
+                <h1>Edit Your Goal ♡</h1>
+                <p class="page-subtitle">
+                    Small updates, closer dreams.
+                </p>
+            </div>
+        </div>
+
+        <section class="edit-goal-card">
+
+            <h2>{{ goal.title }}</h2>
+
+            <form method="POST" class="edit-goal-form">
+
+                {% csrf_token %}
+
+                {% for field in form %}
+
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% for error in field.errors %}
+                        <p class="goal-error">{{ error }}</p>
+                    {% endfor %}
+
+                {% endfor %}
+
+                {% for error in form.non_field_errors %}
+                    <p class="goal-error">{{ error }}</p>
+                {% endfor %}
+
+                <button type="submit" class="goal-button">
+                    Save Changes
+                </button>
+
+                <a href="{% url 'savings' %}" class="cancel-button">
+                    Cancel
+                </a>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

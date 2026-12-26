@@ -1,7 +1,11 @@
 
 from django import forms
-from .models import Expense
-
+from .models import (
+    Expense,
+    SavingsGoal,
+    Budget,
+    InvestmentProfile
+)
 
 # Monthly Salary Form
 class IncomeForm(forms.ModelForm):
@@ -110,7 +114,6 @@ class TransactionEditForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
-        # Show next salary date only for salary transactions
         if (
             self.instance
             and self.instance.transaction_type == 'Income'
@@ -121,3 +124,130 @@ class TransactionEditForm(forms.ModelForm):
             )
         else:
             self.fields.pop('next_salary_date')
+
+
+# Savings Goal Form
+class SavingsGoalForm(forms.ModelForm):
+
+    class Meta:
+        model = SavingsGoal
+
+        fields = [
+            'title',
+            'target_amount',
+            'target_date'
+        ]
+
+        widgets = {
+            'target_date': forms.DateInput(
+                attrs={'type': 'date'}
+            )
+        }
+
+        labels = {
+            'title': 'What are you saving for?',
+            'target_amount': 'Target Amount (₹)',
+            'target_date': 'Target Date (Optional)'
+        }
+
+    def clean(self):
+        cleaned_data = super().clean()
+
+        target = cleaned_data.get('target_amount')
+
+        if target is not None and target <= 0:
+            self.add_error(
+                'target_amount',
+                'Target amount must be greater than zero.'
+            )
+
+        return cleaned_data
+
+class BudgetForm(forms.ModelForm):
+
+    class Meta:
+        model = Budget
+        fields = ['amount_limit']
+
+        widgets = {
+            'amount_limit': forms.NumberInput(attrs={
+                'placeholder': 'Enter your overall spending budget',
+                'min': '1'
+            })
+        }
+
+        labels = {
+            'amount_limit': 'Overall Budget Limit (₹)'
+        }
+
+    def clean_amount_limit(self):
+        amount = self.cleaned_data['amount_limit']
+
+        if amount <= 0:
+            raise forms.ValidationError(
+                'Budget limit must be greater than zero.'
+            )
+
+        return amount
+
+# Investment Profile Form
+class InvestmentProfileForm(forms.ModelForm):
+
+    class Meta:
+        model = InvestmentProfile
+
+        fields = [
+            'emergency_fund_amount',
+            'monthly_commitments',
+            'existing_investments',
+            'risk_preference',
+            'investment_horizon'
+        ]
+
+        widgets = {
+            'emergency_fund_amount': forms.NumberInput(attrs={
+                'placeholder': 'Enter your emergency savings',
+                'min': '0'
+            }),
+
+            'monthly_commitments': forms.NumberInput(attrs={
+                'placeholder': 'Enter your monthly commitments',
+                'min': '0'
+            }),
+
+            'existing_investments': forms.Textarea(attrs={
+                'placeholder': 'Mention your existing investments, if any',
+                'rows': 3
+            })
+        }
+
+        labels = {
+            'emergency_fund_amount': 'Current Emergency Fund (₹)',
+            'monthly_commitments': 'Monthly Financial Commitments (₹)',
+            'existing_investments': 'Existing Investments',
+            'risk_preference': 'Investment Risk Preference',
+            'investment_horizon': 'Investment Time Horizon'
+        }
+
+    def clean_emergency_fund_amount(self):
+        amount = self.cleaned_data['emergency_fund_amount']
+
+        if amount < 0:
+            raise forms.ValidationError(
+                'Emergency fund cannot be negative.'
+            )
+
+        return amount
+
+    def clean_monthly_commitments(self):
+        amount = self.cleaned_data['monthly_commitments']
+
+        if amount < 0:
+            raise forms.ValidationError(
+                'Monthly commitments cannot be negative.'
+            )
+
+        return amount
+    
+    
+

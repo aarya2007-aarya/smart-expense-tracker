@@ -1,0 +1,284 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Saving & Investment Ideas | My Wallet</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    {% include 'includes/sidebar.html' %}
+
+    <main class="main-content">
+
+        <!-- Page Header -->
+        <div class="page-header">
+
+            <div>
+                <p class="eyebrow">GROW YOUR MONEY</p>
+
+                <h1>Saving & Investment Ideas ♡</h1>
+
+                <p class="page-subtitle">
+                    Learn about different ways to save, plan and grow your money.
+                </p>
+            </div>
+
+        </div>
+
+
+        <!-- Introduction -->
+        <section class="spending-section">
+
+            <p class="eyebrow">A LITTLE FINANCIAL KNOWLEDGE</p>
+
+            <h2>Every financial journey starts somewhere.</h2>
+
+            <p class="page-subtitle">
+                You don't need a huge salary to start building healthy
+                financial habits. Start with what you can comfortably afford.
+            </p>
+
+        </section>
+
+
+        <!-- Financial Foundation -->
+        <section style="margin-top:30px;">
+
+            <p class="eyebrow">FIRST THINGS FIRST</p>
+
+            <h2>Build your financial foundation ♡</h2>
+
+            <div class="cards">
+
+                <div class="card savings">
+
+                    <p class="eyebrow">STEP 01</p>
+
+                    <h3>Emergency Fund</h3>
+
+                    <p>
+                        Keep some money aside for unexpected expenses
+                        such as medical bills or urgent repairs.
+                    </p>
+
+                    <p>
+                        <strong>Start small:</strong>
+                        Even ₹100 or ₹200 saved regularly is a beginning.
+                    </p>
+
+                </div>
+
+
+                <div class="card income">
+
+                    <p class="eyebrow">STEP 02</p>
+
+                    <h3>Savings Account</h3>
+
+                    <p>
+                        Keep accessible money in a bank savings account.
+                        It is useful for everyday needs and emergencies.
+                    </p>
+
+                    <p>
+                        <strong>Remember:</strong>
+                        Check minimum balance requirements and interest rates.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Personalized Recommendation -->
+        <section class="spending-section" style="margin-top:35px;">
+
+            <p class="eyebrow">MADE FOR YOUR MONEY HABITS</p>
+
+            <h2>Your Personalized Saving Plan ♡</h2>
+
+            {% if recommendation %}
+
+                <div class="cards">
+
+                    <div class="card savings">
+
+                        <p class="eyebrow">AVERAGE SAVINGS</p>
+
+                        <h3>
+                            ₹{{ average_savings|floatformat:2 }}
+                        </h3>
+
+                        <p>
+                            Based on {{ cycles_analyzed }}
+                            completed salary cycle(s).
+                        </p>
+
+                    </div>
+
+
+                    <div class="card income">
+
+                        <p class="eyebrow">OUR SUGGESTION</p>
+
+                        <h3>
+                            {% if recommendation == 'rd' %}
+                                Recurring Deposit (RD)
+                            {% elif recommendation == 'savings_account' %}
+                                Savings Account
+                            {% else %}
+                                Flexible Savings
+                            {% endif %}
+                        </h3>
+
+                        <p>
+                            {{ recommendation_reason }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <p class="page-subtitle" style="margin-top:15px;">
+                    This is an initial educational suggestion based on
+                    your recorded savings pattern. Consider your goals,
+                    emergency needs and risk comfort before choosing
+                    a financial product.
+                </p>
+
+            {% else %}
+
+                <div class="empty-spending">
+
+                    <h3>Your financial journey is just beginning ♡</h3>
+
+                    <p>
+                        We need at least two salary entries to calculate
+                        a completed salary cycle and understand your
+                        savings pattern.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- Saving and Investment Options -->
+        
+<!-- Saving and Investment Options -->
+
+<section style="margin-top:35px;">
+
+    <details class="main-investment-dropdown">
+
+        <summary>
+            <span>
+                <span class="eyebrow">UNDERSTAND YOUR OPTIONS</span>
+                <h2>Ways to save and invest ♡</h2>
+                <p class="page-subtitle">
+                    Explore different ways to save and grow your money.
+                </p>
+            </span>
+            <span class="main-arrow"></span>
+        </summary>
+
+        <div class="investment-options">
+
+            <details class="investment-dropdown">
+                <summary>Recurring Deposit (RD)</summary>
+                <p>Deposit a fixed amount regularly for a chosen period and earn interest.</p>
+                <p><strong>Useful for:</strong> People who prefer disciplined monthly saving.</p>
+                <p><strong>Consider:</strong> Monthly commitment, tenure and premature withdrawal rules.</p>
+            </details>
+
+            <details class="investment-dropdown">
+                <summary>Fixed Deposit (FD)</summary>
+                <p>Deposit a lump sum for a fixed tenure at an agreed interest rate.</p>
+                <p><strong>Useful for:</strong> Money you don't need to access immediately.</p>
+                <p><strong>Consider:</strong> Lock-in period, interest rate and withdrawal penalties.</p>
+            </details>
+
+            <details class="investment-dropdown">
+                <summary>Mutual Fund SIP</summary>
+                <p>Invest a chosen amount periodically in a mutual fund.</p>
+                <p><strong>Useful for:</strong> Long-term goals when you understand and can tolerate market risk.</p>
+                <p><strong>Remember:</strong> Returns are not guaranteed and your investment can lose value.</p>
+            </details>
+
+            <details class="investment-dropdown">
+                <summary>Public Provident Fund (PPF)</summary>
+                <p>A government-backed long-term savings scheme with a 15-year maturity period.</p>
+                <p><strong>Useful for:</strong> Long-term financial planning.</p>
+                <p><strong>Consider:</strong> Contribution rules and withdrawal restrictions.</p>
+            </details>
+
+            <details class="investment-dropdown">
+                <summary>National Savings Certificate (NSC)</summary>
+                <p>A fixed-term government small-savings scheme.</p>
+                <p><strong>Useful for:</strong> People considering a fixed-term savings option.</p>
+                <p><strong>Consider:</strong> Investment period, eligibility and withdrawal rules.</p>
+            </details>
+
+            <details class="investment-dropdown">
+                <summary>Post Office Monthly Income Scheme</summary>
+                <p>A small-savings scheme designed to provide periodic interest income.</p>
+                <p><strong>Useful for:</strong> Eligible people seeking periodic income from a lump sum.</p>
+                <p><strong>Consider:</strong> Deposit limits, tenure and withdrawal conditions.</p>
+            </details>
+
+        </div>
+
+    </details>
+
+</section>
+
+               
+
+
+        <!-- Financial Reminder -->
+        <section class="spending-section" style="margin-top:35px;">
+
+            <p class="eyebrow">A REMINDER FROM MY WALLET</p>
+
+            <h2>You don't have to invest immediately ♡</h2>
+
+            <p class="page-subtitle">
+                First understand your income, essential expenses,
+                emergency needs and financial goals. Never invest
+                borrowed money or money needed for everyday essentials.
+            </p>
+
+        </section>
+
+
+        <!-- Disclaimer -->
+        <p class="page-subtitle" style="margin-top:20px;">
+
+            This page provides general financial education and
+            preliminary saving suggestions, not personalized
+            investment or financial advice. Research each product,
+            its risks, charges and terms before investing.
+
+        </p>
+
+    </main>
+
+</div>
+
+</body>
+</html>

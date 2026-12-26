@@ -1,0 +1,793 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investment Profile | My Wallet</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    {% include 'includes/sidebar.html' %}
+
+    <main class="main-content">
+
+        <div class="page-container">
+
+            <div class="page-heading">
+                <p class="eyebrow">YOUR MONEY, UNDERSTOOD</p>
+                <h1>Investment Profile ♡</h1>
+                <p>
+                    Your personalized savings analysis, generated automatically
+                    from your recorded transactions.
+                </p>
+            </div>
+
+            <!-- Introduction -->
+            <section class="profile-intro">
+
+                <p class="eyebrow">YOUR PERSONAL MONEY GUIDE ♡</p>
+
+                <h2>Your money has a plan. Let's find it.</h2>
+
+                <p class="intro-description">
+                    Not sure how much to save, where to invest, or how to
+                    grow your money? My Wallet helps you understand your
+                    financial habits and make smarter decisions with your savings.
+                </p>
+
+                <div class="intro-features">
+
+                    <div>
+                        <h3>01. We Analyze</h3>
+                        <p>
+                            We study your recorded income, expenses and
+                            savings patterns automatically.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h3>02. We Organize</h3>
+                        <p>
+                            We estimate how your savings could be divided
+                            between emergency funds and financial goals.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h3>03. We Guide</h3>
+                        <p>
+                            Explore options like FDs, RDs, mutual funds
+                            and other investment choices, including their
+                            risks and potential returns.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h3>04. We Calculate</h3>
+                        <p>
+                            Explore how your money could grow over
+                            2, 3, 5 or more years.
+                        </p>
+                    </div>
+
+                </div>
+
+                <p class="intro-disclaimer">
+                    Your analysis uses recorded transactions. Financial
+                    projections are estimates, not guaranteed returns.
+                </p>
+
+            </section>
+
+            <!-- Financial overview -->
+            <section class="summary-grid">
+
+                <div class="summary-card">
+                    <p class="card-label">TOTAL RECORDED INCOME</p>
+                    <h2>₹{{ total_income|floatformat:2 }}</h2>
+                </div>
+
+                <div class="summary-card">
+                    <p class="card-label">TOTAL RECORDED EXPENSES</p>
+                    <h2>₹{{ total_expenses|floatformat:2 }}</h2>
+                </div>
+
+                <div class="summary-card highlight-card">
+                    <p class="card-label">ESTIMATED ACCUMULATED SAVINGS</p>
+                    <h2>₹{{ total_savings|floatformat:2 }}</h2>
+                </div>
+
+            </section>
+
+            <!-- Monthly Savings Distribution -->
+            <section class="report-card">
+
+                <p class="eyebrow">YOUR MONTHLY SAVINGS PLAN</p>
+                <h2>Where could your savings go? ♡</h2>
+
+                <p class="section-description">
+                    Based on your average savings across completed salary cycles,
+                    here's an illustrative way to organize your monthly savings.
+                </p>
+
+                {% if cycles_analyzed > 0 and average_savings > 0 %}
+
+                    <div class="distribution-item">
+                        <div>
+                            <span>Emergency Fund · 50%</span>
+                            <strong>₹{{ emergency_monthly|floatformat:2 }}</strong>
+                        </div>
+                        <p>Build accessible savings for unexpected expenses.</p>
+                    </div>
+
+                    <div class="distribution-item">
+                        <div>
+                            <span>Fixed-income options · 30%</span>
+                            <strong>₹{{ fixed_income_monthly|floatformat:2 }}</strong>
+                        </div>
+                        <p>Explore options such as fixed deposits and recurring deposits.</p>
+                    </div>
+
+                    <div class="distribution-item">
+                        <div>
+                            <span>Market-linked options · 20%</span>
+                            <strong>₹{{ mutual_fund_monthly|floatformat:2 }}</strong>
+                        </div>
+                        <p>Explore mutual funds and understand their market risks.</p>
+                    </div>
+
+                    <p class="small-note">
+                        These are educational example allocations, not confirmed
+                        available cash or personalized investment recommendations.
+                        Actual suitability depends on financial circumstances and risk.
+                    </p>
+
+                {% else %}
+
+                    <div class="empty-state">
+                        <h3>Your savings plan is waiting ♡</h3>
+                        <p>
+                            Record at least two salary transactions to complete a salary
+                            cycle. My Wallet will then begin estimating your savings pattern.
+                        </p>
+                    </div>
+
+                {% endif %}
+
+            </section>
+
+            <!-- Savings pattern -->
+            <section class="report-card">
+
+                <p class="eyebrow">YOUR SAVINGS PATTERN</p>
+                <h2>How have you been saving?</h2>
+
+                {% if cycles_analyzed > 0 %}
+
+                    <div class="insight-grid">
+
+                        <div class="insight-item">
+                            <span>Average savings per completed cycle</span>
+                            <strong>₹{{ average_savings|floatformat:2 }}</strong>
+                        </div>
+
+                        <div class="insight-item">
+                            <span>Average expenses per completed cycle</span>
+                            <strong>₹{{ average_expenses|floatformat:2 }}</strong>
+                        </div>
+
+                        <div class="insight-item">
+                            <span>Salary cycles analyzed</span>
+                            <strong>{{ cycles_analyzed }}</strong>
+                        </div>
+
+                        <div class="insight-item">
+                            <span>Best savings cycle</span>
+                            <strong>₹{{ best_savings|floatformat:2 }}</strong>
+                        </div>
+
+                        <div class="insight-item">
+                            <span>Lowest savings cycle</span>
+                            <strong>₹{{ lowest_savings|floatformat:2 }}</strong>
+                        </div>
+
+                        <div class="insight-item">
+                            <span>Savings trend</span>
+                            <strong>{{ savings_trend }}</strong>
+                        </div>
+
+                    </div>
+
+                    {% if average_savings > 0 %}
+
+                        <p class="insight-message">
+                            You're retaining money across your analyzed salary
+                            cycles. Let's use this pattern to build a sensible
+                            savings strategy.
+                        </p>
+
+                    {% elif average_savings < 0 %}
+
+                        <p class="insight-message warning-message">
+                            Your recorded expenses have been higher than your
+                            income on average. Focus on stabilizing your budget
+                            before considering investments.
+                        </p>
+
+                    {% else %}
+
+                        <p class="insight-message">
+                            Your average savings are currently around zero.
+                            Building a consistent surplus is the first step.
+                        </p>
+
+                    {% endif %}
+
+                {% else %}
+
+                    <div class="empty-state">
+                        <h3>We're still learning your money habits ♡</h3>
+                        <p>
+                            We need at least two recorded salary transactions
+                            to analyze one completed salary cycle. Keep
+                            recording your salary, bonuses and expenses.
+                        </p>
+                    </div>
+
+                {% endif %}
+
+            </section>
+                        <!-- Emergency fund -->
+            <section class="report-card">
+
+                <p class="eyebrow">YOUR FINANCIAL SAFETY NET</p>
+                <h2>Emergency Fund ♡</h2>
+
+                {% if cycles_analyzed > 0 %}
+
+                    <p class="section-description">
+                        Based on your average recorded expenses, here's an
+                        estimated emergency-fund benchmark.
+                    </p>
+
+                    <div class="fund-grid">
+
+                        <div class="fund-item">
+                            <span>3-cycle benchmark</span>
+                            <strong>₹{{ emergency_fund_min|floatformat:2 }}</strong>
+                        </div>
+
+                        <div class="fund-item">
+                            <span>6-cycle benchmark</span>
+                            <strong>₹{{ emergency_fund_max|floatformat:2 }}</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="allocation-box">
+                        <span>Estimated savings assigned toward your initial emergency-fund target</span>
+                        <strong>₹{{ emergency_fund_target|floatformat:2 }}</strong>
+                    </div>
+
+                    <p class="small-note">
+                        This is an estimate based on recorded expenses, not
+                        confirmation of how much you currently hold in an
+                        emergency account.
+                    </p>
+
+                {% else %}
+
+                    <div class="empty-state">
+                        <p>
+                            Your emergency-fund estimate will appear after
+                            My Wallet has enough completed salary-cycle data.
+                        </p>
+                    </div>
+
+                {% endif %}
+
+            </section>
+
+
+<!-- Future Wealth Calculator -->
+<section class="report-card">
+
+    <p class="eyebrow">YOUR FUTURE, PLANNED ♡</p>
+    <h2>Future Wealth Calculator</h2>
+
+    <p class="section-description">
+        Your suggested savings are automatically calculated.
+        Choose how many years into the future you want to explore.
+    </p>
+
+    {% if cycles_analyzed > 0 and average_savings > 0 %}
+
+        <form method="GET" class="calculator-period">
+
+            <label for="years">Choose your investment duration</label>
+
+            <div class="duration-input">
+                <input
+                    type="number"
+                    id="years"
+                    name="years"
+                    min="1"
+                    max="40"
+                    value="{{ selected_years }}"
+                    required
+                >
+
+                <span>Years</span>
+
+                <button type="submit">
+                    Calculate
+                </button>
+            </div>
+
+        </form>
+
+        {% for projection in wealth_projections %}
+
+            {% if projection.years == selected_years %}
+
+                <div class="wealth-result">
+
+                    <p class="eyebrow">YOUR PROJECTED WEALTH</p>
+
+                    <h3>After {{ projection.years }} years</h3>
+
+                    <div class="wealth-total">
+                        ₹{{ projection.moderate_total|floatformat:2 }}
+                    </div>
+
+                    <div class="wealth-details">
+
+                        <div>
+                            <span>Total contributions</span>
+                            <strong>
+                                ₹{{ projection.total_invested|floatformat:2 }}
+                            </strong>
+                        </div>
+
+                        <div>
+                            <span>Estimated profit</span>
+                            <strong>
+                                ₹{{ projection.moderate_profit|floatformat:2 }}
+                            </strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% endif %}
+
+        {% endfor %}
+
+        <p class="small-note">
+            These are illustrative estimates based on assumed returns.
+            Actual returns may differ. Mutual fund returns are not guaranteed.
+        </p>
+
+    {% else %}
+
+        <div class="empty-state">
+            <h3>Your wealth journey starts here ♡</h3>
+            <p>Complete a salary cycle with positive average savings to see your projections.</p>
+        </div>
+
+    {% endif %}
+
+</section>
+
+
+            <!-- Estimated remaining savings -->
+            <section class="report-card">
+
+                <p class="eyebrow">YOUR NEXT FINANCIAL STEP</p>
+                <h2>Estimated Savings Distribution</h2>
+
+                {% if cycles_analyzed > 0 %}
+
+                    {% if total_savings > 0 %}
+
+                        <div class="distribution-item">
+                            <div>
+                                <span>Estimated accumulated savings</span>
+                                <strong>₹{{ estimated_available_savings|floatformat:2 }}</strong>
+                            </div>
+                        </div>
+
+                        <div class="distribution-item">
+                            <div>
+                                <span>Emergency-fund target allocation</span>
+                                <strong>₹{{ emergency_fund_target|floatformat:2 }}</strong>
+                            </div>
+                        </div>
+
+                        <div class="distribution-item remaining-item">
+                            <div>
+                                <span>Estimated amount remaining after this target</span>
+                                <strong>₹{{ remaining_for_investment|floatformat:2 }}</strong>
+                            </div>
+                        </div>
+
+                        <p class="small-note">
+                            The remaining amount is not confirmed investable
+                            cash. My Wallet cannot determine your actual bank
+                            balance or existing investments from transaction
+                            records alone.
+                        </p>
+
+                    {% else %}
+
+                        <div class="empty-state">
+                            <h3>Let's build your savings first.</h3>
+                            <p>
+                                Your recorded income and expenses currently
+                                show no positive accumulated surplus.
+                                We'll focus on healthy spending habits before
+                                suggesting investment allocations.
+                            </p>
+                        </div>
+
+                    {% endif %}
+
+                {% else %}
+
+                    <div class="empty-state">
+                        <h3>Your personalized distribution is on its way ♡</h3>
+                        <p>
+                            Complete more salary cycles by recording your
+                            salary and expenses. Then My Wallet can begin
+                            analyzing your savings pattern.
+                        </p>
+                    </div>
+
+                {% endif %}
+
+            </section>
+
+            <div class="profile-note">
+                <h3>A little note from My Wallet ♡</h3>
+                <p>
+                    These figures are estimates based on transactions you've
+                    recorded. They do not confirm your current bank balance.
+                    Investment suggestions and future wealth projections will
+                    be developed separately, with risks and assumptions clearly
+                    explained. Returns are never guaranteed.
+                </p>
+            </div>
+
+        </div>
+                <style>
+
+            .page-container {
+                max-width: 1100px;
+                margin: 0 auto;
+                padding: 25px 0 60px;
+            }
+
+            .page-heading {
+                margin-bottom: 30px;
+            }
+
+            .eyebrow {
+                color: #A96143;
+                letter-spacing: 3px;
+                font-size: 12px;
+                font-weight: 700;
+            }
+
+            .page-heading h1 {
+                color: #39291F;
+                font-family: Georgia, serif;
+                font-size: 42px;
+                margin: 12px 0;
+            }
+
+            .page-heading > p:last-child {
+                color: #81766D;
+                font-size: 16px;
+                line-height: 1.7;
+            }
+
+            .summary-grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 18px;
+                margin-bottom: 25px;
+            }
+
+            .summary-card {
+                background: #FFFCF8;
+                border: 1px solid #E9DED2;
+                border-radius: 17px;
+                padding: 23px;
+            }
+
+            .highlight-card {
+                background: #E5E9DC;
+            }
+
+            .card-label {
+                color: #81766D;
+                font-size: 11px;
+                font-weight: 700;
+                letter-spacing: 1.5px;
+            }
+
+            .summary-card h2 {
+                color: #39291F;
+                font-family: Georgia, serif;
+                font-size: 25px;
+                margin-top: 15px;
+                overflow-wrap: anywhere;
+            }
+
+            .report-card {
+                background: #FFFCF8;
+                border: 1px solid #E9DED2;
+                border-radius: 20px;
+                padding: 30px;
+                margin-bottom: 22px;
+            }
+
+            .report-card h2 {
+                color: #39291F;
+                font-family: Georgia, serif;
+                font-size: 27px;
+                margin: 10px 0 22px;
+            }
+
+            .insight-grid,
+            .fund-grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+
+            .insight-item,
+            .fund-item {
+                background: #F5EEE6;
+                border-radius: 13px;
+                padding: 20px;
+            }
+
+            .insight-item span,
+            .fund-item span {
+                display: block;
+                color: #81766D;
+                font-size: 13px;
+                margin-bottom: 12px;
+            }
+
+            .insight-item strong,
+            .fund-item strong {
+                color: #49372C;
+                font-family: Georgia, serif;
+                font-size: 22px;
+                overflow-wrap: anywhere;
+            }
+
+            .insight-message {
+                background: #E5E9DC;
+                color: #526047;
+                padding: 17px;
+                border-radius: 12px;
+                line-height: 1.7;
+                margin-top: 20px;
+            }
+
+            .warning-message {
+                background: #F8EAE2;
+                color: #9A563E;
+            }
+
+            .section-description {
+                color: #81766D;
+                line-height: 1.7;
+                margin-bottom: 20px;
+            }
+
+            .allocation-box {
+                background: #E5E9DC;
+                padding: 20px;
+                border-radius: 13px;
+                margin-top: 20px;
+            }
+
+            .allocation-box span {
+                display: block;
+                color: #526047;
+                font-size: 13px;
+                margin-bottom: 10px;
+            }
+
+            .allocation-box strong {
+                color: #49372C;
+                font-family: Georgia, serif;
+                font-size: 25px;
+            }
+
+            .distribution-item {
+                padding: 18px 5px;
+                border-bottom: 1px solid #E9DED2;
+            }
+
+            .distribution-item div {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 15px;
+            }
+
+            .distribution-item span {
+                color: #71665D;
+                font-size: 14px;
+            }
+
+            .distribution-item strong {
+                color: #49372C;
+                font-size: 17px;
+                white-space: nowrap;
+            }
+
+            .remaining-item {
+                border-bottom: none;
+                background: #F5EEE6;
+                padding: 18px;
+                border-radius: 12px;
+                margin-top: 12px;
+            }
+
+            .small-note {
+                color: #92877D;
+                font-size: 12px;
+                line-height: 1.7;
+                margin-top: 15px;
+            }
+
+            .empty-state {
+                background: #F5EEE6;
+                border-radius: 13px;
+                padding: 22px;
+                color: #81766D;
+                line-height: 1.8;
+            }
+
+            .empty-state h3 {
+                color: #49372C;
+                font-family: Georgia, serif;
+                margin-top: 0;
+            }
+
+            .profile-note {
+                background: #E5E9DC;
+                padding: 25px;
+                border-radius: 16px;
+                margin-top: 25px;
+            }
+
+            .profile-note h3 {
+                color: #49372C;
+                font-family: Georgia, serif;
+            }
+
+            .profile-note p {
+                color: #716D60;
+                line-height: 1.8;
+            }
+
+            @media (max-width: 768px) {
+
+                .page-container {
+                    padding: 20px 12px 40px;
+                }
+
+                .page-heading h1 {
+                    font-size: 32px;
+                }
+
+                .summary-grid {
+                    grid-template-columns: 1fr;
+                }
+
+                .insight-grid,
+                .fund-grid {
+                    grid-template-columns: 1fr;
+                }
+
+                .report-card {
+                    padding: 22px;
+                }
+
+                .distribution-item div {
+                    align-items: flex-start;
+                    flex-direction: column;
+                }
+            }
+
+            .profile-intro {
+                background: #F5EEE6;
+                border: 1px solid #E9DED2;
+                border-radius: 20px;
+                padding: 30px;
+                margin-bottom: 28px;
+            }
+
+            .profile-intro h2 {
+                color: #39291F;
+                font-family: Georgia, serif;
+                font-size: 29px;
+                margin: 12px 0;
+            }
+
+            .intro-description {
+                color: #71665D;
+                line-height: 1.8;
+                max-width: 750px;
+            }
+
+            .intro-features {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 18px;
+                margin-top: 25px;
+            }
+
+            .intro-features div {
+                background: #FFFCF8;
+                border-radius: 13px;
+                padding: 18px;
+            }
+
+            .intro-features h3 {
+                color: #A96143;
+                font-size: 15px;
+                margin-top: 0;
+            }
+
+            .intro-features p {
+                color: #81766D;
+                font-size: 14px;
+                line-height: 1.7;
+                margin-bottom: 0;
+            }
+
+            .intro-disclaimer {
+                color: #92877D;
+                font-size: 12px;
+                line-height: 1.7;
+                margin-top: 20px;
+            }
+
+            @media (max-width: 768px) {
+
+                .profile-intro {
+                    padding: 22px;
+                }
+
+                .profile-intro h2 {
+                    font-size: 24px;
+                }
+
+                .intro-features {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+        </style>
+
+    </main>
+</div>
+
+</body>
+</html>

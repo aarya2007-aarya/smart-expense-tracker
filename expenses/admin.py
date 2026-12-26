@@ -1,6 +1,8 @@
+
 from django.contrib import admin
-from .models import Expense
+from .models import Expense, SavingsGoal, Budget, InvestmentProfile
 
 admin.site.register(Expense)
-
-# Register your models here.
+admin.site.register(SavingsGoal)
+admin.site.register(Budget)
+admin.site.register(InvestmentProfile)

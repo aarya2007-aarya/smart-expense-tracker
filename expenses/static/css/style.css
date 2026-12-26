@@ -45,7 +45,9 @@ p {
     min-height: 100vh;
 }
 
-/* Sidebar */
+/* =================================
+   SIDEBAR
+================================= */
 
 .sidebar {
     width: 245px;
@@ -62,28 +64,94 @@ p {
     margin-bottom: 45px;
 }
 
+/* Sidebar navigation */
+
 .sidebar-nav {
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    gap: 12px;
 }
 
-.sidebar-nav a {
-    display: block;
+.sidebar-nav .sidebar-link,
+.sidebar-nav .sidebar-dropdown > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
     padding: 13px 16px;
+    border: none;
     border-radius: 10px;
+    background: transparent;
     color: #F5EBDD !important;
-    text-decoration: none !important;
+    font-family: Arial, sans-serif;
     font-size: 16px;
-    transition: 0.2s;
+    font-weight: normal;
+    line-height: 1.4;
+    text-align: left;
+    text-decoration: none !important;
+    cursor: pointer;
+    list-style: none;
+    transition: background 0.2s ease;
 }
 
-.sidebar-nav a:visited {
+/* Remove default browser arrow */
+
+.sidebar-nav .sidebar-dropdown > summary::-webkit-details-marker {
+    display: none !important;
+}
+
+.sidebar-nav .sidebar-dropdown > summary::marker {
+    content: "";
+}
+
+/* Downward arrow on RIGHT */
+
+.sidebar-nav .sidebar-dropdown > summary::after {
+    content: "▼";
+    display: inline-block;
+    flex: 0 0 auto;
+    margin-left: auto;
+    padding-left: 12px;
     color: #F5EBDD !important;
+    font-size: 11px;
 }
 
-.sidebar-nav a:hover {
+/* Upward arrow when expanded */
+
+.sidebar-nav .sidebar-dropdown[open] > summary::after {
+    content: "▲";
+}
+
+/* Sidebar hover */
+
+.sidebar-nav .sidebar-link:hover,
+.sidebar-nav .sidebar-dropdown > summary:hover {
     background: #80604E;
+    color: #FFFFFF !important;
+}
+
+/* Dropdown submenu */
+
+.sidebar-nav .sidebar-submenu {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 8px 0 8px 18px;
+}
+
+.sidebar-nav .sidebar-submenu a,
+.sidebar-nav .sidebar-submenu a:visited {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 8px;
+    color: #E8D8CB !important;
+    font-size: 14px;
+    text-decoration: none !important;
+    transition: background 0.2s ease;
+}
+
+.sidebar-nav .sidebar-submenu a:hover {
+    background: rgba(255, 255, 255, 0.12);
     color: #FFFFFF !important;
 }
 
@@ -95,7 +163,9 @@ p {
     padding: 25px;
 }
 
-/* Page header */
+/* =================================
+   PAGE HEADER
+================================= */
 
 .page-header {
     display: flex;
@@ -133,7 +203,9 @@ p {
     letter-spacing: 1px;
 }
 
-/* Summary cards */
+/* =================================
+   SUMMARY CARDS
+================================= */
 
 .cards {
     display: flex;
@@ -163,6 +235,10 @@ p {
     background: #E9DFD1;
 }
 
+.bonus-card {
+    background: #E5E9DC;
+}
+
 .card h3 {
     font-size: 16px;
 }
@@ -171,7 +247,9 @@ p {
     font-size: 27px;
 }
 
-/* Section containers */
+/* =================================
+   SECTION CONTAINERS
+================================= */
 
 .transactions {
     background: #FFFCF8;
@@ -187,7 +265,9 @@ p {
     margin-bottom: 22px;
 }
 
-/* Add transaction form */
+/* =================================
+   ADD TRANSACTION FORM
+================================= */
 
 .transactions form {
     display: grid;
@@ -256,7 +336,9 @@ button:hover {
     background: #995D43;
 }
 
-/* Transaction heading */
+/* =================================
+   TRANSACTION HEADING
+================================= */
 
 .section-heading {
     display: flex;
@@ -277,7 +359,9 @@ button:hover {
     font-size: 13px;
 }
 
-/* Transaction table */
+/* =================================
+   TRANSACTION TABLE
+================================= */
 
 .transaction-table {
     width: 100%;
@@ -285,13 +369,10 @@ button:hover {
 
 .transaction-header,
 .transaction {
-  .transaction-header,
-.transaction {
     display: grid;
     grid-template-columns: 1.2fr 1fr 1fr 0.9fr 0.9fr 1.5fr;
     align-items: center;
     gap: 15px;
-}
 }
 
 .transaction-header {
@@ -424,59 +505,10 @@ button:hover {
     text-decoration: underline;
 }
 
-/* Responsive design */
+/* =================================
+   INCOME AND EXPENSE LABELS
+================================= */
 
-@media (max-width: 900px) {
-
-    .transaction-header {
-        display: none;
-    }
-
-    .transaction {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 15px;
-    }
-
-    .transaction-actions {
-        flex-wrap: nowrap;
-    }
-}
-
-@media (max-width: 768px) {
-
-    body {
-        padding: 10px;
-    }
-
-    .dashboard {
-        flex-direction: column;
-    }
-
-    .sidebar {
-        width: 100%;
-        min-height: auto;
-    }
-
-    .main-content {
-        padding: 10px;
-    }
-
-    .cards {
-        flex-direction: column;
-    }
-}
-
-@media (max-width: 650px) {
-
-    .page-header {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .transactions form {
-        grid-template-columns: 1fr;
-    }
-}
 .income-label {
     background: #E5E9DC;
     color: #536747;
@@ -494,6 +526,7 @@ button:hover {
     font-size: 12px;
     font-weight: bold;
 }
+
 .income-amount {
     color: #536747 !important;
     font-weight: bold;
@@ -504,34 +537,9 @@ button:hover {
     font-weight: bold;
 }
 
-/* Sidebar Navigation Links */
-
-.sidebar nav a {
-    color: #F5EEE6;
-    text-decoration: none;
-    display: block;
-    transition: color 0.2s ease;
-}
-
-.sidebar nav a:visited {
-    color: #F5EEE6;
-}
-
-.sidebar nav a:hover {
-    color: #D9A58B;
-}
-
-.sidebar nav p {
-    margin-bottom: 28px;
-}
-
 /* =================================
    DASHBOARD SPENDING ANALYSIS
 ================================= */
-
-.bonus-card {
-    background: #E5E9DC;
-}
 
 .dashboard-bottom {
     display: grid;
@@ -541,7 +549,7 @@ button:hover {
     align-items: stretch;
 }
 
-/* Spending Section */
+/* Spending section */
 
 .spending-section {
     background: #FFFCF8;
@@ -618,7 +626,6 @@ button:hover {
     font-size: 13px;
 }
 
-
 /* =================================
    YOUR PROGRESS SECTION
 ================================= */
@@ -673,17 +680,64 @@ button:hover {
     color: #7D7463;
 }
 
-
 /* =================================
-   RESPONSIVE DASHBOARD
+   RESPONSIVE DESIGN
 ================================= */
 
 @media (max-width: 900px) {
 
+    .transaction-header {
+        display: none;
+    }
+
+    .transaction {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .transaction-actions {
+        flex-wrap: nowrap;
+    }
+
     .dashboard-bottom {
         grid-template-columns: 1fr;
     }
+}
 
+@media (max-width: 768px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .dashboard {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+    }
+
+    .main-content {
+        padding: 10px;
+    }
+
+    .cards {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 650px) {
+
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .transactions form {
+        grid-template-columns: 1fr;
+    }
 }
 
 @media (max-width: 600px) {
@@ -700,6 +754,134 @@ button:hover {
     .spending-amount {
         font-size: 12px;
     }
-
 }
 
+/* SIDEBAR TEXT COLOR FIX */
+
+.sidebar h2 {
+    color: #FFF8F0 !important;
+}
+
+.sidebar-nav .sidebar-link,
+.sidebar-nav .sidebar-dropdown > summary {
+    color: #FFF8F0 !important;
+}
+
+.sidebar-nav .sidebar-dropdown > summary::after {
+    color: #FFF8F0 !important;
+}
+
+.sidebar-nav .sidebar-submenu a,
+.sidebar-nav .sidebar-submenu a:visited {
+    color: #E8D8CB !important;
+}
+
+.sidebar-nav .sidebar-link:hover,
+.sidebar-nav .sidebar-dropdown > summary:hover,
+.sidebar-nav .sidebar-submenu a:hover {
+    color: #FFFFFF !important;
+}
+
+/* Main Saving and Investment Dropdown */
+
+.main-investment-dropdown {
+    background: #FFFCF8;
+    border: 1px solid #E7DDD2;
+    border-radius: 16px;
+    padding: 22px;
+    margin-top: 20px;
+}
+
+.main-investment-dropdown > summary {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.main-investment-dropdown > summary::-webkit-details-marker {
+    display: none;
+}
+
+.main-investment-dropdown > summary::marker {
+    display: none;
+    content: "";
+}
+
+.main-investment-dropdown .main-arrow::after {
+    content: "▼";
+    color: #A96143;
+    font-size: 19px;
+}
+
+.main-investment-dropdown[open] .main-arrow::after {
+    content: "▲";
+}
+
+/* Horizontal investment layout */
+
+.investment-options {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: 25px;
+}
+
+/* Individual investment dropdowns */
+
+.investment-dropdown {
+    background: #F8F1EA;
+    border: 1px solid #E7DDD2;
+    border-radius: 12px;
+    padding: 17px;
+    min-width: 0;
+}
+
+.investment-dropdown summary {
+    cursor: pointer;
+    list-style: none;
+    color: #634638;
+    font-weight: 600;
+    font-size: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.investment-dropdown summary::-webkit-details-marker {
+    display: none;
+}
+
+.investment-dropdown summary::after {
+    content: "▼";
+    color: #A96143;
+    font-size: 13px;
+    flex-shrink: 0;
+}
+
+.investment-dropdown[open] summary::after {
+    content: "▲";
+}
+
+.investment-dropdown p {
+    color: #81776F;
+    line-height: 1.7;
+    margin-top: 14px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 900px) {
+    .investment-options {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 550px) {
+    .investment-options {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,59 @@
+
+<aside class="sidebar">
+
+    <h2>My Wallet ♡</h2>
+
+    <nav class="sidebar-nav">
+
+        <!-- Dashboard -->
+        <a href="{% url 'home' %}" class="sidebar-link">
+            Dashboard
+        </a>
+
+        <!-- Transactions -->
+<!-- Transactions -->
+<details class="sidebar-dropdown">
+    <summary>Transactions</summary>
+
+    <div class="sidebar-submenu">
+        <a href="{% url 'transactions' %}">
+            Manage Transactions
+        </a>
+    </div>
+</details>
+
+        <!-- Budget -->
+        <details class="sidebar-dropdown">
+            <summary>Budget</summary>
+
+            <div class="sidebar-submenu">
+                <a href="{% url 'manage_budgets' %}">
+                    Budget Overview
+                </a>
+            </div>
+        </details>
+
+        <!-- Insights -->
+        <details class="sidebar-dropdown">
+            <summary>Insights</summary>
+
+            <div class="sidebar-submenu">
+                <a href="{% url 'spending_analysis' %}">
+                    Spending Analysis
+                </a>
+
+                <a href="{% url 'investment_ideas' %}">
+                    Saving & Investment Ideas
+                </a>
+                <a href="{% url 'investment_profile' %}">Investment Profile</a>
+            </div>
+        </details>
+
+        <!-- My Money Wrapped -->
+        <a href="#" class="sidebar-link">
+            My Money Wrapped
+        </a>
+
+    </nav>
+
+</aside>

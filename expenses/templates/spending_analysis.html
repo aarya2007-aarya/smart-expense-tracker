@@ -1,0 +1,252 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spending Analysis | My Wallet</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        .analysis-intro {
+            margin: 20px 0;
+            color: #806B5D;
+        }
+
+        .analysis-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+            margin-top: 24px;
+        }
+
+        .analysis-card {
+            background: #FFFCF8;
+            border: 1px solid #E9DED2;
+            border-radius: 18px;
+            padding: 24px;
+        }
+
+        .analysis-card h2 {
+            color: #634638;
+            margin-top: 8px;
+        }
+
+        .analysis-number {
+            color: #536747;
+            font-size: 30px;
+            font-weight: 700;
+            margin: 12px 0;
+        }
+
+        .analysis-muted {
+            color: #806B5D;
+            font-size: 14px;
+        }
+
+        .category-row {
+            margin-top: 20px;
+        }
+
+        .category-heading {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            color: #634638;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .category-track {
+            height: 10px;
+            background: #E2D7CC;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 9px;
+        }
+
+        .category-fill {
+            height: 100%;
+            background: #82936B;
+            border-radius: 20px;
+        }
+
+        .analysis-empty {
+            background: #F5EEE6;
+            border-radius: 12px;
+            padding: 20px;
+            color: #806B5D;
+            margin-top: 15px;
+        }
+
+        .comparison-value {
+            font-size: 23px;
+            font-weight: 700;
+            color: #536747;
+        }
+
+        @media (max-width: 700px) {
+            .analysis-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    {% include 'includes/sidebar.html' %}
+
+    <main class="main-content">
+
+        <div class="page-header">
+            <div>
+                <p class="eyebrow">UNDERSTAND YOUR MONEY</p>
+                <h1>Spending Analysis ♡</h1>
+                <p class="page-subtitle">
+                    Discover where your money goes and understand your habits.
+                </p>
+            </div>
+        </div>
+
+        <p class="analysis-intro">
+            Your spending analysis is based on your current salary cycle.
+        </p>
+
+        <div class="analysis-grid">
+
+            <!-- Total Spending -->
+            <section class="analysis-card">
+                <p class="eyebrow">CURRENT SALARY CYCLE</p>
+                <h2>Total Spending</h2>
+
+                <p class="analysis-number">
+                    ₹{{ total_expenses|floatformat:2 }}
+                </p>
+
+                <p class="analysis-muted">
+                    Your recorded expenses in this cycle.
+                </p>
+            </section>
+
+            <!-- Highest Category -->
+            <section class="analysis-card">
+                <p class="eyebrow">BIGGEST SPENDING AREA</p>
+                <h2>Highest Category</h2>
+
+                {% if highest_category %}
+                    <p class="analysis-number">
+                        {{ highest_category.category_display }}
+                    </p>
+
+                    <p class="analysis-muted">
+                        ₹{{ highest_category.total|floatformat:2 }}
+                    </p>
+                {% else %}
+                    <div class="analysis-empty">
+                        No spending recorded yet.
+                    </div>
+                {% endif %}
+            </section>
+
+            <!-- Category Breakdown -->
+            <section class="analysis-card">
+
+                <p class="eyebrow">WHERE YOUR MONEY GOES</p>
+                <h2>Category Breakdown</h2>
+
+                {% for category in category_totals %}
+
+                    <div class="category-row">
+
+                        <div class="category-heading">
+                            <span>{{ category.category_display }}</span>
+
+                            <span>
+                                ₹{{ category.total|floatformat:2 }}
+                                ({{ category.percentage }}%)
+                            </span>
+                        </div>
+
+                        <div class="category-track">
+                            <div class="category-fill"
+                                 style="width: {{ category.percentage }}%;">
+                            </div>
+                        </div>
+
+                    </div>
+
+                {% empty %}
+
+                    <div class="analysis-empty">
+                        Your category breakdown will appear here
+                        once you record expenses.
+                    </div>
+
+                {% endfor %}
+
+            </section>
+
+            <!-- Previous Cycle Comparison -->
+            <section class="analysis-card">
+
+                <p class="eyebrow">YOUR PROGRESS</p>
+                <h2>Spending Comparison</h2>
+
+                <p class="analysis-muted">
+                    Previous salary cycle:
+                </p>
+
+                <p class="comparison-value">
+                    ₹{{ previous_expenses|floatformat:2 }}
+                </p>
+
+                <p class="analysis-muted">
+                    Current salary cycle:
+                </p>
+
+                <p class="comparison-value">
+                    ₹{{ total_expenses|floatformat:2 }}
+                </p>
+
+                {% if expense_change_percent != None %}
+
+                    {% if expense_change > 0 %}
+                        <p class="analysis-muted">
+                            Spending increased by
+                            {{ expense_change_percent|floatformat:1 }}%.
+                        </p>
+                    {% elif expense_change < 0 %}
+                        <p class="analysis-muted">
+                            Spending decreased by
+                            {{ expense_change_percent|floatformat:1 }}%.
+                        </p>
+                    {% else %}
+                        <p class="analysis-muted">
+                            Your spending remained the same.
+                        </p>
+                    {% endif %}
+
+                {% else %}
+
+                    <p class="analysis-muted">
+                        More previous-cycle data is needed for comparison.
+                    </p>
+
+                {% endif %}
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

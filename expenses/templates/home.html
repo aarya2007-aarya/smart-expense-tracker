@@ -17,36 +17,8 @@
 
 <div class="dashboard">
 
-    <!-- Sidebar -->
-    <aside class="sidebar">
-
-        <h2>My Wallet ♡</h2>
-
-        <nav style="display:flex; flex-direction:column; gap:12px;">
-
-            <a href="{% url 'home' %}"
-               style="display:block; padding:13px 16px; color:#F5EBDD; text-decoration:none; border-radius:10px;">
-                Dashboard
-            </a>
-
-            <a href="{% url 'transactions' %}"
-               style="display:block; padding:13px 16px; color:#F5EBDD; text-decoration:none; border-radius:10px;">
-                Transactions
-            </a>
-
-           <a href="{% url 'savings_history' %}"
-   style="display:block; padding:13px 16px; color:#F5EBDD; text-decoration:none; border-radius:10px;">
-    Savings History
-</a>
-
-            <a href="#"
-               style="display:block; padding:13px 16px; color:#F5EBDD; text-decoration:none; border-radius:10px;">
-                My Money Wrapped
-            </a>
-
-        </nav>
-
-    </aside>
+    <!-- Shared Sidebar -->
+    {% include 'includes/sidebar.html' %}
 
 
     <!-- Main Dashboard -->
@@ -65,13 +37,13 @@
                 </p>
             </div>
 
-           <div class="header-date">
-    <p class="eyebrow">YOUR TOTAL SAVINGS</p>
+            <div class="header-date">
+                <p class="eyebrow">YOUR TOTAL SAVINGS</p>
 
-    <h2>₹{{ total_savings|floatformat:2 }}</h2>
+                <h2>₹{{ total_savings|floatformat:2 }}</h2>
 
-    <p>Accumulated across all salary cycles ♡</p>
-</div>
+                <p>Accumulated across all salary cycles ♡</p>
+            </div>
 
         </div>
 
@@ -173,6 +145,7 @@
 
                             <span class="spending-amount">
                                 ₹{{ category.total|floatformat:2 }}
+
                                 <span class="spending-percentage">
                                     ({{ category.percentage }}%)
                                 </span>
