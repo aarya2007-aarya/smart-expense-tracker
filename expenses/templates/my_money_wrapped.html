@@ -1,0 +1,261 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Money Wrapped | My Wallet</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        .wrapped-header { margin-bottom: 28px; }
+        .wrapped-header h1 { color: #634638; margin: 10px 0; }
+
+        .wrapped-card {
+            background: #FFFCF8;
+            border: 1px solid #E7DDD2;
+            border-radius: 18px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+            margin-bottom: 24px;
+        }
+
+        .summary-box {
+            padding: 20px;
+            border-radius: 14px;
+            background: #F3EEE6;
+        }
+
+        .summary-box p { color: #80604E; font-size: 13px; margin: 0 0 8px; }
+        .summary-box h2 { color: #634638; margin: 0; font-size: 23px; }
+        .positive { color: #54815B !important; }
+        .negative { color: #B45F50 !important; }
+
+        .month-navigation {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .month-navigation h2 { color: #634638; margin: 0; }
+
+        .month-navigation a {
+            text-decoration: none;
+            background: #F1E7DC;
+            color: #634638;
+            padding: 10px 16px;
+            border-radius: 9px;
+            font-weight: bold;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .weekday {
+            text-align: center;
+            color: #A96143;
+            font-weight: bold;
+            font-size: 13px;
+            padding: 10px 0;
+        }
+
+        .calendar-day {
+            min-height: 90px;
+            padding: 10px 6px;
+            background: #F8F3ED;
+            border: 1px solid #EEE4DA;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #634638;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .calendar-day:hover { border-color: #B8795C; background: #F1E7DC; }
+        .calendar-day.selected { border: 2px solid #A96143; background: #F1E7DC; }
+
+        .calendar-day.today .day-number {
+            background: #634638;
+            color: white;
+            border-radius: 50%;
+            width: 27px;
+            height: 27px;
+            display: grid;
+            place-items: center;
+        }
+
+        .day-number { font-weight: bold; }
+
+        .day-indicators {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            font-size: 10px;
+            text-align: center;
+        }
+
+        .income-dot { color: #54815B; }
+        .expense-dot { color: #B45F50; }
+        .empty-day { min-height: 90px; }
+
+        .daily-heading { color: #634638; margin-top: 0; }
+
+        .transaction-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 0;
+            border-bottom: 1px solid #EEE4DA;
+        }
+
+        .transaction-row:last-child { border-bottom: none; }
+        .transaction-row p { margin: 4px 0 0; color: #927B6C; font-size: 12px; }
+        .transaction-amount { font-weight: bold; white-space: nowrap; }
+        .empty-message { color: #927B6C; padding: 20px 0; }
+
+        @media (max-width: 600px) {
+            .wrapped-card { padding: 12px; }
+            .calendar-grid { gap: 3px; }
+            .calendar-day { min-height: 65px; padding: 5px 2px; font-size: 12px; }
+            .day-indicators { font-size: 8px; }
+            .summary-box h2 { font-size: 17px; }
+            .month-navigation a { padding: 8px; font-size: 12px; }
+        }
+    </style>
+</head>
+
+<body>
+<div class="dashboard">
+
+    {% include 'includes/sidebar.html' %}
+
+    <main class="main-content">
+
+        <div class="wrapped-header">
+            <p class="eyebrow">YOUR FINANCIAL JOURNEY</p>
+            <h1>My Money Wrapped ♡</h1>
+            <p class="page-subtitle">Every rupee has a story. Let's look at yours.</p>
+        </div>
+
+        <div class="summary-cards">
+            <div class="summary-box">
+                <p>INCOME THIS MONTH</p>
+                <h2 class="positive">₹{{ monthly_income|floatformat:2 }}</h2>
+            </div>
+
+            <div class="summary-box">
+                <p>EXPENSES THIS MONTH</p>
+                <h2 class="negative">₹{{ monthly_expenses|floatformat:2 }}</h2>
+            </div>
+        </div>
+
+        <section class="wrapped-card">
+
+            <div class="month-navigation">
+                <a href="?month={{ previous_month }}&year={{ previous_year }}">← Previous</a>
+                <h2>{{ month_name }} {{ year }}</h2>
+                <a href="?month={{ next_month }}&year={{ next_year }}">Next →</a>
+            </div>
+
+            <div class="calendar-grid">
+
+                <div class="weekday">Sun</div>
+                <div class="weekday">Mon</div>
+                <div class="weekday">Tue</div>
+                <div class="weekday">Wed</div>
+                <div class="weekday">Thu</div>
+                <div class="weekday">Fri</div>
+                <div class="weekday">Sat</div>
+
+                {% for week in weeks %}
+                    {% for day in week %}
+
+                        {% if day %}
+                            <a class="calendar-day {% if day.is_today %}today{% endif %} {% if day.is_selected %}selected{% endif %}"
+                               href="?month={{ month }}&year={{ year }}&day={{ day.number }}">
+
+                                <span class="day-number">{{ day.number }}</span>
+
+                                <span class="day-indicators">
+                                    {% if day.income > 0 %}
+                                        <span class="income-dot">● Income</span>
+                                    {% endif %}
+
+                                    {% if day.expenses > 0 %}
+                                        <span class="expense-dot">● Expense</span>
+                                    {% endif %}
+                                </span>
+                            </a>
+                        {% else %}
+                            <div class="empty-day"></div>
+                        {% endif %}
+
+                    {% endfor %}
+                {% endfor %}
+
+            </div>
+        </section>
+
+        <section class="wrapped-card">
+
+            <p class="eyebrow">DAILY ACTIVITY</p>
+            <h2 class="daily-heading">{{ selected_date|date:"F j, Y" }}</h2>
+
+            <div class="summary-cards">
+                <div class="summary-box">
+                    <p>INCOME</p>
+                    <h2 class="positive">₹{{ daily_income|floatformat:2 }}</h2>
+                </div>
+
+                <div class="summary-box">
+                    <p>EXPENSES</p>
+                    <h2 class="negative">₹{{ daily_expenses|floatformat:2 }}</h2>
+                </div>
+            </div>
+
+            <h3 class="daily-heading">Transactions</h3>
+
+            {% for transaction in selected_transactions %}
+                <div class="transaction-row">
+                    <div>
+                        <strong>{{ transaction.title }}</strong>
+                        <p>{{ transaction.category }} · {{ transaction.transaction_type }}</p>
+                    </div>
+
+                    {% if transaction.transaction_type == 'Expense' %}
+                        <span class="transaction-amount negative">
+                            - ₹{{ transaction.amount|floatformat:2 }}
+                        </span>
+                    {% else %}
+                        <span class="transaction-amount positive">
+                            + ₹{{ transaction.amount|floatformat:2 }}
+                        </span>
+                    {% endif %}
+                </div>
+            {% empty %}
+                <p class="empty-message">
+                    No transactions recorded on this date. Enjoy your peaceful day! ♡
+                </p>
+            {% endfor %}
+
+        </section>
+
+    </main>
+</div>
+</body>
+</html>

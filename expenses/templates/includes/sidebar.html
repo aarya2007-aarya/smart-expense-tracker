@@ -5,25 +5,24 @@
 
     <nav class="sidebar-nav">
 
-        <!-- Dashboard -->
-        <a href="{% url 'home' %}" class="sidebar-link">
+        <a href="{% url 'home' %}"
+           class="sidebar-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}">
             Dashboard
         </a>
 
-        <!-- Transactions -->
-<!-- Transactions -->
-<details class="sidebar-dropdown">
-    <summary>Transactions</summary>
+        <details class="sidebar-dropdown"
+            {% if request.resolver_match.url_name == 'transactions' or request.resolver_match.url_name == 'edit_transaction' %}open{% endif %}>
+            <summary>Transactions</summary>
 
-    <div class="sidebar-submenu">
-        <a href="{% url 'transactions' %}">
-            Manage Transactions
-        </a>
-    </div>
-</details>
+            <div class="sidebar-submenu">
+                <a href="{% url 'transactions' %}">
+                    Manage Transactions
+                </a>
+            </div>
+        </details>
 
-        <!-- Budget -->
-        <details class="sidebar-dropdown">
+        <details class="sidebar-dropdown"
+            {% if request.resolver_match.url_name == 'manage_budgets' %}open{% endif %}>
             <summary>Budget</summary>
 
             <div class="sidebar-submenu">
@@ -33,8 +32,8 @@
             </div>
         </details>
 
-        <!-- Insights -->
-        <details class="sidebar-dropdown">
+        <details class="sidebar-dropdown"
+            {% if request.resolver_match.url_name == 'spending_analysis' or request.resolver_match.url_name == 'investment_ideas' or request.resolver_match.url_name == 'investment_profile' %}open{% endif %}>
             <summary>Insights</summary>
 
             <div class="sidebar-submenu">
@@ -45,12 +44,15 @@
                 <a href="{% url 'investment_ideas' %}">
                     Saving & Investment Ideas
                 </a>
-                <a href="{% url 'investment_profile' %}">Investment Profile</a>
+
+                <a href="{% url 'investment_profile' %}">
+                    Investment Profile
+                </a>
             </div>
         </details>
 
-        <!-- My Money Wrapped -->
-        <a href="#" class="sidebar-link">
+        <a href="{% url 'my_money_wrapped' %}"
+           class="sidebar-link {% if request.resolver_match.url_name == 'my_money_wrapped' %}active{% endif %}">
             My Money Wrapped
         </a>
 

@@ -68,5 +68,10 @@ urlpatterns = [
         views.investment_profile,
         name='investment_profile'
     ),
+        path(
+        'my-money-wrapped/',
+        views.my_money_wrapped,
+        name='my_money_wrapped'
+    ),
  
 ]

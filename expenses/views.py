@@ -292,7 +292,7 @@ def home(request):
 def transactions(request):
 
     import calendar
-    from datetime import date
+    from datetime import date, timedelta
 
     today = timezone.localdate()
 
@@ -1465,3 +1465,139 @@ def investment_profile(request):
         'investment_profile.html',
         context
     )
+
+@login_required
+def my_money_wrapped(request):
+    import calendar
+    from datetime import date, timedelta
+
+    today = timezone.localdate()
+
+    # Read selected month and year
+    try:
+        year = int(request.GET.get('year', today.year))
+        month = int(request.GET.get('month', today.month))
+
+        if not (1 <= month <= 12 and 2000 <= year <= 2100):
+            raise ValueError
+
+    except (TypeError, ValueError):
+        year = today.year
+        month = today.month
+
+    first_day = date(year, month, 1)
+
+    if month == 12:
+        next_month_date = date(year + 1, 1, 1)
+    else:
+        next_month_date = date(year, month + 1, 1)
+
+    last_day = next_month_date - timedelta(days=1)
+
+    # Fetch only this user's transactions
+    transactions = Expense.objects.filter(
+        user=request.user,
+        date__gte=first_day,
+        date__lte=last_day
+    ).order_by('date', 'id')
+
+    # Group transactions by date
+    daily_data = {}
+
+    for transaction in transactions:
+        transaction_date = transaction.date
+
+        if transaction_date not in daily_data:
+            daily_data[transaction_date] = {
+                'transactions': [],
+                'income': 0,
+                'expenses': 0
+            }
+
+        daily_data[transaction_date]['transactions'].append(transaction)
+
+        if transaction.transaction_type in ['Income', 'Bonus']:
+            daily_data[transaction_date]['income'] += transaction.amount
+        elif transaction.transaction_type == 'Expense':
+            daily_data[transaction_date]['expenses'] += transaction.amount
+
+    # Selected date
+    try:
+        selected_day = int(request.GET.get('day', today.day))
+
+        if not 1 <= selected_day <= last_day.day:
+            raise ValueError
+
+    except (TypeError, ValueError):
+        selected_day = (
+            today.day
+            if today.month == month and today.year == year
+            else 1
+        )
+
+    selected_date = date(year, month, selected_day)
+
+    selected_data = daily_data.get(selected_date, {
+        'transactions': [],
+        'income': 0,
+        'expenses': 0
+    })
+
+    # Build calendar weeks, Sunday to Saturday
+    calendar_generator = calendar.Calendar(firstweekday=6)
+    month_weeks = calendar_generator.monthdayscalendar(year, month)
+
+    weeks = []
+
+    for week in month_weeks:
+        week_days = []
+
+        for day_number in week:
+            if day_number == 0:
+                week_days.append(None)
+                continue
+
+            current_date = date(year, month, day_number)
+            day_data = daily_data.get(current_date, {
+                'income': 0,
+                'expenses': 0
+            })
+
+            week_days.append({
+                'number': day_number,
+                'income': day_data['income'],
+                'expenses': day_data['expenses'],
+                'is_today': current_date == today,
+                'is_selected': current_date == selected_date
+            })
+
+        weeks.append(week_days)
+
+    # Monthly totals
+    monthly_income = sum(
+        (item['income'] for item in daily_data.values()), 0
+    )
+    monthly_expenses = sum(
+        (item['expenses'] for item in daily_data.values()), 0
+    )
+
+    previous_date = first_day - timedelta(days=1)
+
+    context = {
+        'month_name': calendar.month_name[month],
+        'year': year,
+        'month': month,
+        'weeks': weeks,
+        'selected_date': selected_date,
+        'selected_transactions': selected_data['transactions'],
+        'daily_income': selected_data['income'],
+        'daily_expenses': selected_data['expenses'],
+        'monthly_income': monthly_income,
+        'monthly_expenses': monthly_expenses,
+        'previous_month': previous_date.month,
+        'previous_year': previous_date.year,
+        'next_month': next_month_date.month,
+        'next_year': next_month_date.year,
+    }
+
+    return render(request, 'my_money_wrapped.html', context)

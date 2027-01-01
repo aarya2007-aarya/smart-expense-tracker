@@ -16,25 +16,35 @@ body {
     font-family: Arial, sans-serif;
 }
 
-/* Typography */
+/* =================================
+   TYPOGRAPHY
+================================= */
 
 h1, h2, h3 {
     font-family: Georgia, serif;
     color: #382820;
+    line-height: 1.3;
 }
 
 h1 {
-    font-size: 42px;
+    font-size: 38px;
+    margin-bottom: 18px;
 }
 
 h2 {
     font-size: 25px;
+    margin-bottom: 14px;
+}
+
+h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
 }
 
 p {
     color: #86766C;
     font-size: 15px;
-    line-height: 1.6;
+    line-height: 1.7;
 }
 
 /* Dashboard layout */
@@ -44,6 +54,7 @@ p {
     gap: 25px;
     min-height: 100vh;
 }
+
 
 /* =================================
    SIDEBAR
@@ -56,6 +67,7 @@ p {
     padding: 30px 20px;
     background: #634638;
     border-radius: 20px;
+    box-shadow: 0 8px 24px rgba(75, 48, 35, 0.08);
 }
 
 .sidebar h2 {
@@ -91,43 +103,47 @@ p {
     text-decoration: none !important;
     cursor: pointer;
     list-style: none;
-    transition: background 0.2s ease;
+    transition: background 0.2s ease, color 0.2s ease;
 }
 
 /* Remove default browser arrow */
 
 .sidebar-nav .sidebar-dropdown > summary::-webkit-details-marker {
-    display: none !important;
+    display: none;
 }
 
 .sidebar-nav .sidebar-dropdown > summary::marker {
     content: "";
 }
 
-/* Downward arrow on RIGHT */
+/* Dropdown arrows */
 
 .sidebar-nav .sidebar-dropdown > summary::after {
-    content: "▼";
+    content: "⌄";
     display: inline-block;
-    flex: 0 0 auto;
     margin-left: auto;
     padding-left: 12px;
-    color: #F5EBDD !important;
-    font-size: 11px;
+    color: #F5EBDD;
+    font-size: 18px;
 }
-
-/* Upward arrow when expanded */
 
 .sidebar-nav .sidebar-dropdown[open] > summary::after {
-    content: "▲";
+    content: "⌃";
 }
 
-/* Sidebar hover */
+/* Hover and active states */
 
 .sidebar-nav .sidebar-link:hover,
-.sidebar-nav .sidebar-dropdown > summary:hover {
+.sidebar-nav .sidebar-dropdown > summary:hover,
+.sidebar-nav .sidebar-submenu a:hover {
     background: #80604E;
     color: #FFFFFF !important;
+}
+
+.sidebar-nav .sidebar-link.active {
+    background: #80604E;
+    color: #FFFFFF !important;
+    box-shadow: inset 3px 0 #E6B89A;
 }
 
 /* Dropdown submenu */
@@ -150,17 +166,15 @@ p {
     transition: background 0.2s ease;
 }
 
-.sidebar-nav .sidebar-submenu a:hover {
-    background: rgba(255, 255, 255, 0.12);
-    color: #FFFFFF !important;
-}
 
-/* Main content */
+/* =================================
+   MAIN CONTENT
+================================= */
 
 .main-content {
     flex: 1;
     min-width: 0;
-    padding: 25px;
+    padding: 30px;
 }
 
 /* =================================
@@ -209,7 +223,7 @@ p {
 
 .cards {
     display: flex;
-    gap: 20px;
+    gap: 22px;
     flex-wrap: wrap;
     margin-top: 30px;
 }
@@ -217,10 +231,16 @@ p {
 .card {
     flex: 1;
     min-width: 180px;
-    padding: 25px;
-    border-radius: 16px;
+    padding: 27px;
+    border-radius: 18px;
     border: 1px solid #E8DCCE;
     box-shadow: 0 5px 18px rgba(65, 43, 30, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 22px rgba(65, 43, 30, 0.09);
 }
 
 .income {
@@ -241,10 +261,16 @@ p {
 
 .card h3 {
     font-size: 16px;
+    font-weight: 500;
+    color: #78675C;
+    margin-bottom: 12px;
 }
 
 .card h2 {
     font-size: 27px;
+    font-weight: 600;
+    color: #382820;
+    margin: 0;
 }
 
 /* =================================
@@ -301,39 +327,64 @@ p {
     margin-top: 10px;
 }
 
-/* Input styling */
+/* =================================
+   FORM INPUTS
+================================= */
 
 input,
-select {
-    padding: 12px;
+select,
+textarea {
+    width: 100%;
+    padding: 12px 14px;
     border: 1px solid #DDCEC0;
-    border-radius: 9px;
+    border-radius: 10px;
     background: #FFFCF8;
     color: #382820;
+    font-family: Arial, sans-serif;
     font-size: 15px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 input:focus,
-select:focus {
+select:focus,
+textarea:focus {
     outline: none;
     border-color: #B96F50;
+    box-shadow: 0 0 0 3px rgba(184, 121, 92, 0.13);
 }
 
-/* General buttons */
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* =================================
+   BUTTONS
+================================= */
 
 button {
-    padding: 11px 20px;
+    padding: 12px 22px;
     border: none;
-    border-radius: 9px;
+    border-radius: 10px;
     background: #B8795C;
-    color: white;
+    color: #FFFFFF;
     font-size: 14px;
+    font-weight: 600;
+    font-family: Arial, sans-serif;
     cursor: pointer;
-    transition: 0.2s;
+    transition: background 0.2s ease, transform 0.2s ease,
+                box-shadow 0.2s ease;
 }
 
 button:hover {
     background: #995D43;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(65, 43, 30, 0.15);
+}
+
+button:active {
+    transform: translateY(0);
+    box-shadow: none;
 }
 
 /* =================================
@@ -365,6 +416,7 @@ button:hover {
 
 .transaction-table {
     width: 100%;
+    overflow-x: auto;
 }
 
 .transaction-header,
@@ -373,10 +425,11 @@ button:hover {
     grid-template-columns: 1.2fr 1fr 1fr 0.9fr 0.9fr 1.5fr;
     align-items: center;
     gap: 15px;
+    min-width: 750px;
 }
 
 .transaction-header {
-    padding: 14px 18px;
+    padding: 16px 18px;
     color: #9A7866;
     font-size: 12px;
     font-weight: bold;
@@ -388,13 +441,13 @@ button:hover {
 /* Individual transaction */
 
 .transaction {
-    padding: 16px 18px;
+    padding: 17px 18px;
     margin: 0;
     border: none;
     border-bottom: 1px solid #EFE6DE;
     border-radius: 0;
     background: transparent;
-    transition: 0.2s;
+    transition: background 0.2s ease;
 }
 
 .transaction:hover {
@@ -404,6 +457,7 @@ button:hover {
 .transaction p {
     margin: 0;
     font-size: 14px;
+    line-height: 1.5;
 }
 
 .transaction-title {
@@ -872,16 +926,153 @@ button:hover {
     margin-top: 14px;
 }
 
-/* Responsive layout */
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
 
 @media (max-width: 900px) {
-    .investment-options {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    .dashboard {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+    }
+
+    .sidebar h2 {
+        margin-bottom: 20px;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+
+    .cards {
+        gap: 15px;
     }
 }
 
 @media (max-width: 550px) {
-    .investment-options {
+
+    body {
+        padding: 10px;
+    }
+
+    .sidebar {
+        padding: 20px 15px;
+    }
+
+    .main-content {
+        padding: 15px 5px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+
+    .cards {
+        flex-direction: column;
+    }
+
+    .card {
+        width: 100%;
+    }
+
+    .transaction-table {
+        overflow-x: auto;
+    }
+}
+
+
+/* =================================
+   MOBILE LAYOUT
+================================= */
+
+@media (max-width: 768px) {
+
+    body {
+        padding: 12px;
+    }
+
+    .dashboard {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+        padding: 20px 15px;
+        margin-bottom: 5px;
+    }
+
+    .sidebar h2 {
+        margin-bottom: 20px;
+        font-size: 24px;
+    }
+
+    .sidebar-nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .sidebar-nav .sidebar-link,
+    .sidebar-nav .sidebar-dropdown > summary {
+        font-size: 14px;
+        padding: 11px 10px;
+    }
+
+    .sidebar-nav .sidebar-submenu {
+        padding-left: 8px;
+    }
+
+    .main-content {
+        width: 100%;
+        min-width: 0;
+        padding: 15px 5px;
+    }
+
+    .cards {
+        flex-direction: column;
+    }
+
+    .card {
+        width: 100%;
+    }
+
+    .transaction-table {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+    }
+}
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 8px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    h2 {
+        font-size: 21px;
+    }
+
+    .sidebar-nav {
         grid-template-columns: 1fr;
+    }
+
+    .main-content {
+        padding: 12px 4px;
     }
 }
